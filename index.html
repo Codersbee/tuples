@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tap-to-answer quiz on Python tuples for Class 11 Computer Science.">
+<title>Tuple Tap</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: one narrow column. Status strip on top, one question card, answers as big tap targets, feedback under them. */
+:root {
+  --bg: #eef0f8;
+  --card: #ffffff;
+  --ink: #1d2145;
+  --muted: #5d6288;
+  --line: #d3d7ea;
+  --accent: #e08a00;
+  --accent-ink: #1d2145;
+  --code-bg: #1d2145;
+  --code-ink: #f1f3ff;
+  --good: #14804a;
+  --good-bg: #dff5e8;
+  --bad: #c0322b;
+  --bad-bg: #fde6e3;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14162b; --card: #1e2140; --ink: #eceefd; --muted: #a3a8cf; --line: #343861;
+    --accent: #ffb238; --accent-ink: #14162b; --code-bg: #0e1022; --code-ink: #eceefd;
+    --good: #5fd699; --good-bg: #153a29; --bad: #ff8a80; --bad-bg: #45201e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14162b; --card: #1e2140; --ink: #eceefd; --muted: #a3a8cf; --line: #343861;
+  --accent: #ffb238; --accent-ink: #14162b; --code-bg: #0e1022; --code-ink: #eceefd;
+  --good: #5fd699; --good-bg: #153a29; --bad: #ff8a80; --bad-bg: #45201e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+img { max-width: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; }
+.wrap {
+  max-width: 640px; margin: 0 auto; padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 16px;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 1.9rem; margin: 0; letter-spacing: -0.02em; }
+h1 span { color: var(--accent); }
+.sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.stat b { font-family: var(--mono); }
+.reset { font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--bad); background: var(--card); border: 1px solid var(--bad); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.reset.armed { background: var(--bad); color: var(--card); }
+.bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.tag { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0; text-wrap: balance; }
+pre { margin: 0; background: var(--code-bg); color: var(--code-ink); font-family: var(--mono); font-size: 0.9rem; padding: 12px 14px; border-radius: 10px; overflow-x: auto; line-height: 1.55; }
+.strip-box { overflow-x: auto; }
+.strip { display: inline-grid; grid-auto-flow: column; grid-template-rows: auto auto auto; gap: 4px 6px; font-family: var(--mono); text-align: center; }
+.strip .ix { font-size: 0.72rem; color: var(--muted); }
+.strip .cell { min-width: 44px; padding: 8px 6px; border: 2px solid var(--ink); border-radius: 8px; font-weight: 700; background: var(--bg); }
+.strip-note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 0; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  font: inherit; font-family: var(--mono); font-size: 0.95rem; text-align: left; color: var(--ink);
+  background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px;
+  cursor: pointer; display: flex; justify-content: space-between; gap: 12px; min-width: 0; overflow-wrap: anywhere;
+  transition: transform .08s, border-color .15s;
+}
+.opt.plain { font-family: var(--body); font-size: 1rem; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:active:not(:disabled) { transform: scale(0.985); }
+.opt:disabled { cursor: default; opacity: 0.6; }
+.opt.right { background: var(--good-bg); border-color: var(--good); opacity: 1; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); opacity: 1; }
+.opt .mark { font-family: var(--body); font-weight: 700; white-space: nowrap; }
+.opt.right .mark { color: var(--good); }
+.opt.wrong .mark { color: var(--bad); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fb { border-top: 1px dashed var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.fb .verdict { font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+.fb .verdict.ok { color: var(--good); }
+.fb .verdict.no { color: var(--bad); }
+.fb p { margin: 0; }
+.fb .hi { color: var(--muted); font-style: italic; }
+.btn {
+  font: inherit; font-family: var(--display); font-weight: 800; font-size: 1.05rem;
+  background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 13px 18px; cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.big small { font-size: 1.2rem; color: var(--muted); font-weight: 600; }
+.missed { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.missed li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+.missed code { font-family: var(--mono); color: var(--good); font-weight: 700; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .bar i, .opt { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Tuple <span>Tap</span></h1>
+      <p class="sub">Class 11 Python, Tuples sheet, page 1</p>
+    </div>
+    <div class="stats">
+      <span class="stat">Score <b id="sScore">0</b></span>
+      <span class="stat">Streak <b id="sStreak">0</b></span>
+      <span class="stat">Best <b id="sBest">0</b></span>
+      <button type="button" class="reset" id="resetBtn">Reset</button>
+    </div>
+  </header>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <main class="card" id="card"></main>
+</div>
+
+<script>
+var A = [5, 4, 3, 2, 1, 0];
+var QS = [
+  { tag: "Q1", q: "Why are tuples called immutable?", plain: true,
+    opts: ["Their elements cannot be changed in place", "They can hold only numbers", "They cannot be printed", "They can hold only one element"], ans: 0,
+    why: "Once a tuple is made, you cannot change, add or remove its elements in place.",
+    hi: "Tuple ek sealed dabba hai. Ek baar pack ho gaya, toh andar ka saman badal nahi sakte." },
+  { tag: "Q2", q: "Which is the mutable counterpart of a tuple?", plain: true,
+    opts: ["List", "String", "Integer", "Float"], ans: 0,
+    why: "A list holds a sequence of values just like a tuple, but a list can be changed.",
+    hi: "List khula dabba hai, tuple sealed dabba." },
+  { tag: "Q3", q: "Which line does NOT create a tuple?",
+    opts: ["tup = [1, 2, 3]", "tup = (1, 2, 3)", "tup = 1, 2, 3", "tup = tuple([1, 2, 3, 4])"], ans: 0,
+    why: "Square brackets make a list. The other three are the three ways to make a tuple: with brackets, without brackets, and with tuple().",
+    hi: "[ ] matlab list. Tuple ke liye comma chahiye, gol bracket optional hai." },
+  { tag: "Q3", q: "What does this print?", code: "tup = 1, 2, 3\nprint(type(tup))",
+    opts: ["<class 'tuple'>", "<class 'int'>", "<class 'list'>", "SyntaxError"], ans: 0,
+    why: "Parentheses are optional. Values separated by commas make a tuple.",
+    hi: "Comma hi tuple banata hai, bracket nahi." },
+  { tag: "Q4", q: "Do all elements of a tuple have to be the same type?", plain: true,
+    opts: ["No, a tuple can mix any data types", "Yes, all must be integers", "Yes, all must be strings", "Only numbers can be mixed"], ans: 0,
+    why: "A tuple can hold integers, strings, floats, lists, even other tuples, all together.",
+    hi: "Jaise ek tiffin mein roti, sabzi aur achaar sab saath aa sakte hain." },
+  { tag: "Q5", q: "What does this print?", code: "tup = (\"python\", \"tuple\", \"computer\")\nprint(tup[1])",
+    opts: ["tuple", "python", "computer", "IndexError"], ans: 0,
+    why: "Index starts at 0. So tup[0] is python and tup[1] is tuple.",
+    hi: "Ginti 0 se shuru hoti hai, 1 se nahi." },
+  { tag: "Q6", q: "Which line creates the tuple (0, 1, 2)?",
+    opts: ["tup = (0, 1, 2)", "tup = [0, 1, 2]", "tup = {0, 1, 2}", "tup = \"0, 1, 2\""], ans: 0,
+    why: "Round brackets with commas make a tuple. [ ] is a list, { } is a set, and quotes make a string.",
+    hi: "Bracket dekh ke pehchano: ( ) tuple, [ ] list, { } set." },
+  { tag: "Q7", q: "a[0] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
+    opts: ["5", "0", "4", "IndexError"], ans: 0,
+    why: "a[0] is the first element, which is 5.",
+    hi: "Pehla dabba index 0 par hota hai." },
+  { tag: "Q7", q: "a[a[0]] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
+    opts: ["0", "5", "4", "IndexError"], ans: 0,
+    why: "Solve the inside first. a[0] is 5, so it becomes a[5], which is 0.",
+    hi: "Hamesha andar wala bracket pehle solve karo." },
+  { tag: "Q7", q: "a[a[-1]] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
+    opts: ["5", "0", "1", "IndexError"], ans: 0,
+    why: "a[-1] is the last element, 0. So it becomes a[0], which is 5.",
+    hi: "-1 matlab peeche se pehla, yaani last element." },
+  { tag: "Q7", q: "a[a[a[a[2]+1]]] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
+    opts: ["1", "4", "3", "0"], ans: 0,
+    why: "a[2] is 3, and 3+1 is 4. Then a[4] is 1, a[1] is 4, and a[4] is 1.",
+    hi: "Ek ek step likho: 3, phir 4, phir 1, phir 4, phir 1." },
+  { tag: "Q8", q: "What is d after this code?", code: "d = {'k1': 1, 'k2': 4}\nd['k1'] = 2",
+    opts: ["{'k1': 2, 'k2': 4}", "{'k1': 1, 'k2': 4}", "TypeError", "{'k1': 2}"], ans: 0,
+    why: "A dictionary is mutable, so the value of key k1 changes from 1 to 2.",
+    hi: "Dictionary khula dabba hai, value badal sakte ho." },
+  { tag: "Q8", q: "What happens here?", code: "tup = (1, 2, 3, 4)\ntup[0] = 5",
+    opts: ["TypeError: 'tuple' object does not support item assignment", "tup becomes (5, 2, 3, 4)", "tup becomes (5, 1, 2, 3, 4)", "IndexError: tuple index out of range"], ans: 0,
+    why: "A tuple is immutable, so you cannot assign a new value to an index.",
+    hi: "Sealed dabbe mein haath nahi daal sakte. Naya dabba banana padega." },
+  { tag: "Q9", q: "What is c?", code: "a = (1, 2, 3)\nb = (4, 5, 6)\nc = a + b",
+    opts: ["(1, 2, 3, 4, 5, 6)", "(5, 7, 9)", "((1, 2, 3), (4, 5, 6))", "TypeError"], ans: 0,
+    why: "With two tuples, + is the concatenation operator. It joins them into a new tuple. It does not add the numbers.",
+    hi: "+ yahan jodta hai, jaise do train ke dibbe jud jaate hain." },
+  { tag: "Q10", q: "What does a * b give when both are tuples?", code: "a = (1, 2, 3)\nb = (4, 5, 6)\nc = a * b",
+    opts: ["TypeError: can't multiply sequence by non-int of type 'tuple'", "(4, 10, 18)", "(1, 2, 3, 4, 5, 6)", "(1, 2, 3, 1, 2, 3)"], ans: 0,
+    why: "A tuple can be multiplied only by an integer (to repeat it). Tuple times tuple is an error.",
+    hi: "Tuple ko sirf number se multiply kar sakte ho, doosre tuple se nahi." },
+  { tag: "Q11", q: "What happens here?", code: "a = (1, 2)\nb = 5\nc = a + b",
+    opts: ["TypeError: can only concatenate tuple (not \"int\") to tuple", "(1, 2, 5)", "(6, 7)", "8"], ans: 0,
+    why: "+ can join a tuple only with another tuple. To add 5, write a + (5,).",
+    hi: "Tuple sirf tuple se judta hai. 5 ko pehle (5,) banao." },
+  { tag: "Q12", q: "Is a string the same as a tuple of characters?", plain: true,
+    opts: ["No, they behave differently in some ways", "Yes, they are exactly the same", "Yes, but only for short strings", "No, because strings are mutable"], ans: 0,
+    why: "Both are immutable and both support + and *. But the in operator works differently, and functions like split() and title() exist only for strings.",
+    hi: "Dikhne mein milte hain, par kaam alag hai. Judwa nahi, cousins hain." },
+  { tag: "Q12", q: "What does this print?", code: "my_tuple = ('H', 'e', 'l', 'l', 'o')\nprint(\"el\" in my_tuple)",
+    opts: ["False", "True", "TypeError", "el"], ans: 0,
+    why: "In a tuple, in looks for one whole element. No element is \"el\". In the string \"Hello\" the same check gives True, because strings match substrings.",
+    hi: "Tuple poora element dhoondta hai, string tukda bhi dhoond leti hai." },
+  { tag: "Q12", q: "Which one works on the string \"Hello\" but NOT on the tuple ('H','e','l','l','o')?",
+    opts: [".split()", "len()", "[0]", "in"], ans: 0,
+    why: "split(), capitalize(), title() and strip() are string functions only. len(), indexing and in work on both.",
+    hi: "split() sirf string ka dost hai." }
+];
+
+var state = { order: [], pos: 0, score: 0, streak: 0, best: 0, missed: [] };
+var card = document.getElementById("card");
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function loadBest() {
+  try { return parseInt(localStorage.getItem("tupleTapBest") || "0", 10) || 0; } catch (e) { return 0; }
+}
+function saveBest(n) {
+  try { localStorage.setItem("tupleTapBest", String(n)); } catch (e) {}
+}
+function hud() {
+  document.getElementById("sScore").textContent = state.score + "/" + state.order.length;
+  document.getElementById("sStreak").textContent = state.streak;
+  document.getElementById("sBest").textContent = state.best;
+  document.getElementById("bar").style.width = (state.pos / state.order.length * 100) + "%";
+}
+function newGame(indices) {
+  state.order = indices;
+  state.pos = 0; state.score = 0; state.streak = 0; state.missed = [];
+  showQuestion();
+}
+function allIndices() {
+  var a = [];
+  for (var i = 0; i < QS.length; i++) a.push(i);
+  return a;
+}
+function strip(values) {
+  var box = el("div", "strip-box");
+  var g = el("div", "strip");
+  for (var i = 0; i < values.length; i++) {
+    g.appendChild(el("div", "ix", String(i)));
+    g.appendChild(el("div", "cell", String(values[i])));
+    g.appendChild(el("div", "ix", String(i - values.length)));
+  }
+  box.appendChild(g);
+  box.appendChild(el("p", "strip-note", "Top row: index from the front. Bottom row: index from the back."));
+  return box;
+}
+function showQuestion() {
+  hud();
+  var qi = state.order[state.pos];
+  var q = QS[qi];
+  card.textContent = "";
+  card.appendChild(el("div", "tag", "Sheet " + q.tag + "  ·  " + (state.pos + 1) + " of " + state.order.length));
+  card.appendChild(el("h2", "", q.q));
+  if (q.code) card.appendChild(el("pre", "", q.code));
+  if (q.cells) card.appendChild(strip(q.cells));
+  var opts = el("div", "opts");
+  var correctText = q.opts[q.ans];
+  shuffle(q.opts).forEach(function (text) {
+    var b = el("button", "opt" + (q.plain ? " plain" : ""));
+    b.type = "button";
+    b.appendChild(el("span", "", text));
+    b.appendChild(el("span", "mark", ""));
+    b.addEventListener("click", function () { answer(b, text === correctText, q, qi, opts); });
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+}
+function answer(btn, ok, q, qi, opts) {
+  var correctText = q.opts[q.ans];
+  Array.prototype.forEach.call(opts.children, function (b) {
+    b.disabled = true;
+    if (b.firstChild.textContent === correctText) {
+      b.classList.add("right");
+      b.lastChild.textContent = "✓ Correct";
+    }
+  });
+  if (ok) {
+    state.score++; state.streak++;
+    if (state.streak > state.best) { state.best = state.streak; saveBest(state.best); }
+  } else {
+    btn.classList.add("wrong");
+    btn.lastChild.textContent = "✗ Your pick";
+    state.streak = 0;
+    state.missed.push(qi);
+  }
+  var fb = el("div", "fb");
+  fb.appendChild(el("div", "verdict " + (ok ? "ok" : "no"), ok ? "Sahi jawab!" : "Not this time."));
+  fb.appendChild(el("p", "", q.why));
+  fb.appendChild(el("p", "hi", q.hi));
+  var last = state.pos === state.order.length - 1;
+  var next = el("button", "btn", last ? "See my result" : "Next question");
+  next.type = "button";
+  next.addEventListener("click", function () {
+    state.pos++;
+    if (state.pos >= state.order.length) showEnd(); else showQuestion();
+  });
+  fb.appendChild(next);
+  card.appendChild(fb);
+  document.getElementById("sScore").textContent = state.score + "/" + state.order.length;
+  document.getElementById("sStreak").textContent = state.streak;
+  document.getElementById("sBest").textContent = state.best;
+  document.getElementById("bar").style.width = ((state.pos + 1) / state.order.length * 100) + "%";
+  next.focus();
+}
+function showEnd() {
+  hud();
+  var total = state.order.length;
+  card.textContent = "";
+  card.appendChild(el("div", "tag", "Result"));
+  var big = el("div", "big", String(state.score));
+  big.appendChild(el("small", "", " / " + total));
+  card.appendChild(big);
+  var msg = state.score === total ? "Full marks. Page 1 is done, move to page 2."
+    : state.score >= total * 0.7 ? "Good going. Fix the ones below and you are set."
+    : "Read the ones below once, then play them again.";
+  card.appendChild(el("h2", "", msg));
+  if (state.missed.length) {
+    var ul = el("ul", "missed");
+    state.missed.forEach(function (qi) {
+      var q = QS[qi];
+      var li = el("li");
+      li.appendChild(el("div", "", q.tag + ": " + q.q + (q.code ? "  " + q.code.split("\n").join("; ") : "")));
+      li.appendChild(el("code", "", q.opts[q.ans]));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+  }
+  var row = el("div", "row");
+  if (state.missed.length) {
+    var missed = state.missed.slice();
+    var again = el("button", "btn", "Play the " + missed.length + " I missed");
+    again.type = "button";
+    again.addEventListener("click", function () { newGame(missed); });
+    row.appendChild(again);
+  }
+  var all = el("button", "btn" + (state.missed.length ? " ghost" : ""), "Play all again (shuffled)");
+  all.type = "button";
+  all.addEventListener("click", function () { newGame(shuffle(allIndices())); });
+  row.appendChild(all);
+  card.appendChild(row);
+}
+var resetBtn = document.getElementById("resetBtn");
+var resetTimer = null;
+function disarmReset() {
+  clearTimeout(resetTimer);
+  resetBtn.classList.remove("armed");
+  resetBtn.textContent = "Reset";
+}
+resetBtn.addEventListener("click", function () {
+  if (!resetBtn.classList.contains("armed")) {
+    resetBtn.classList.add("armed");
+    resetBtn.textContent = "Tap again to reset";
+    resetTimer = setTimeout(disarmReset, 3000);
+    return;
+  }
+  disarmReset();
+  state.best = 0;
+  saveBest(0);
+  newGame(allIndices());
+});
+function start(data) {
+  state.best = loadBest();
+  if (data && data.order && data.order.length) {
+    state.order = data.order; state.pos = data.pos || 0; state.score = data.score || 0;
+    state.streak = data.streak || 0; state.missed = data.missed || [];
+    if (state.pos >= state.order.length) showEnd(); else showQuestion();
+  } else {
+    newGame(allIndices());
+  }
+}
+try {
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+    window.claude.hot.snapshot(function () {
+      return { order: state.order, pos: state.pos, score: state.score, streak: state.streak, missed: state.missed };
+    });
+  }
+} catch (e) {}
+if (window.claude && window.claude.hot && window.claude.hot.ready) {
+  window.claude.hot.ready(start);
+} else {
+  start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
