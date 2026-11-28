@@ -59,6 +59,14 @@ h1 span { color: var(--accent); }
 .stat b { font-family: var(--mono); }
 .reset { font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--bad); background: var(--card); border: 1px solid var(--bad); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
 .reset.armed { background: var(--bad); color: var(--card); }
+.notes { font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+.lesson { display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.lesson h3 { font-family: var(--display); font-weight: 800; font-size: 1.08rem; margin: 0; }
+.lesson p { margin: 0; }
+.lesson .hi { color: var(--muted); font-style: italic; }
+.ways { display: grid; gap: 10px; }
+.way { display: grid; gap: 3px; min-width: 0; }
+.way small { color: var(--muted); font-size: 0.85rem; }
 .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
@@ -112,12 +120,13 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   <header>
     <div>
       <h1>Tuple <span>Tap</span></h1>
-      <p class="sub">Class 11 Python, Tuples sheet, page 1</p>
+      <p class="sub" id="sub">Class 11 Python, Tuples sheet, page 1</p>
     </div>
     <div class="stats">
       <span class="stat">Score <b id="sScore">0</b></span>
       <span class="stat">Streak <b id="sStreak">0</b></span>
       <span class="stat">Best <b id="sBest">0</b></span>
+      <button type="button" class="stat notes" id="notesBtn">Notes</button>
       <button type="button" class="reset" id="resetBtn">Reset</button>
     </div>
   </header>
@@ -127,7 +136,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 <script>
 var A = [5, 4, 3, 2, 1, 0];
-var QS = [
+var QS1 = [
   { tag: "Q1", q: "Why are tuples called immutable?", plain: true,
     opts: ["Their elements cannot be changed in place", "They can hold only numbers", "They cannot be printed", "They can hold only one element"], ans: 0,
     why: "Once a tuple is made, you cannot change, add or remove its elements in place.",
@@ -206,7 +215,90 @@ var QS = [
     hi: "split() sirf string ka dost hai." }
 ];
 
-var state = { order: [], pos: 0, score: 0, streak: 0, best: 0, missed: [] };
+var QS2 = [
+  { tag: "Q13", q: "Can one tuple hold an integer, a string, a tuple of integers and a tuple of strings together?", plain: true,
+    code: "tup = (1, 'python', (2, 3), ('a', 'b'))",
+    opts: ["Yes, a tuple can store elements of all data types", "No, all elements must be the same type", "No, a tuple cannot hold another tuple", "Only if all of them are numbers"], ans: 0,
+    why: "A tuple can store any data type, including other tuples. A tuple inside a tuple is a nested tuple.",
+    hi: "Ek bade dabbe ke andar chhote dabbe bhi rakh sakte ho." },
+  { tag: "MCQ 1", q: "Which statement will create a tuple?",
+    opts: ["tp1 = (\"a\", \"b\")", "tp1[2] = (\"a\", \"b\")", "tp1 = (3) * 3", "None of these"], ans: 0,
+    why: "A tuple is made by putting items in round brackets, separated by commas. (3) * 3 is just 3 times 3, which is the number 9.",
+    hi: "(3) mein comma nahi hai, toh woh sirf number 3 hai." },
+  { tag: "MCQ 2", q: "Choose the correct statement.", plain: true,
+    opts: ["Tuples are immutable while lists are mutable", "Both tuples and lists are immutable", "Both tuples and lists are mutable", "Tuples are mutable while lists are immutable"], ans: 0,
+    why: "A tuple cannot be modified. A list can be modified.",
+    hi: "Tuple sealed dabba, list khula dabba." },
+  { tag: "MCQ 3", q: "Choose the correct statement.", plain: true,
+    opts: ["A tuple can contain elements of different types", "A tuple can contain only integers", "A tuple can contain only strings", "A tuple can contain either strings or integers, but not both"], ans: 0,
+    why: "A tuple can have any number of items and they can be of different types: integer, float, list, string and so on.",
+    hi: "Tiffin mein roti, sabzi, achaar sab ek saath." },
+  { tag: "MCQ 4", q: "Which one is a correctly declared tuple?",
+    opts: ["a = (\"Hina\", \"Mina\", \"Tina\", \"Nina\")", "a = \"Hina\", \"Mina\", \"Tina\", \"Nina\")", "a = [\"Hina\", \"Mina\", \"Tina\", \"Nina\"]", "a = ([\"Hina\", \"Mina\", \"Tina\", \"Nina\"])"], ans: 0,
+    why: "Round brackets with commas make a tuple. One option has a bracket missing, one is a list, and the last is a list inside extra brackets, which is still a list.",
+    hi: "Bina comma ke extra bracket ka koi asar nahi hota." },
+  { tag: "MCQ 5", q: "Which of these creates a single element tuple?",
+    opts: ["(1,)", "(1)", "([1])", "\"1\""], ans: 0,
+    why: "A comma after the element is needed. Without it, Python treats (1) as the integer 1.",
+    hi: "Ek element ho toh bhi comma lagana zaroori hai." },
+  { tag: "MCQ 5", q: "What does tuple([1]) give?", code: "t = tuple([1])\nprint(t)",
+    opts: ["(1,)", "[1]", "1", "TypeError"], ans: 0,
+    why: "tuple() takes any sequence. The list [1] becomes a tuple with the single element 1. So this is the second way to make a single element tuple.",
+    hi: "tuple() list ko tuple mein badal deta hai." },
+  { tag: "MCQ 6", q: "What will be the output?", code: "tp1 = (2, 4, 3)\ntp3 = tp1 * 2\nprint(tp3)",
+    opts: ["(2, 4, 3, 2, 4, 3)", "(4, 8, 6)", "(2, 2, 4, 4, 3, 3)", "Error"], ans: 0,
+    why: "The * operator repeats the tuple that many times and makes a new tuple. It does not multiply the numbers inside.",
+    hi: "* yahan photocopy karta hai, guna nahi." },
+  { tag: "MCQ 7", q: "What will be the output?", code: "tp1 = (15, 11, 17, 16, 12)\ntp1.pop(12)\nprint(tp1)",
+    opts: ["Error", "(15, 11, 16, 12)", "(15, 11, 17, 16)", "(15, 11, 17, 16, 12)"], ans: 0,
+    why: "Tuples are immutable, so they do not support pop(). pop() works on lists.",
+    hi: "Sealed dabbe se kuch nikaal nahi sakte." },
+  { tag: "MCQ 8", q: "Which option will NOT result in an error?", code: "tp = (5, 2, 7, 0, 3)",
+    opts: ["tp1 = tp + tp", "tp[1] = 2", "tp.append(2)", "tp.sum()"], ans: 0,
+    why: "+ joins two tuples into a new tuple. Item assignment fails because tuples are immutable. A tuple has no append or sum method.",
+    hi: "Naya tuple banana allowed hai, purane ko badalna nahi." },
+  { tag: "MCQ 9", q: "What will be the output?", code: "tp = ()\ntp1 = tp * 2\nprint(len(tp1))",
+    opts: ["0", "2", "1", "Error"], ans: 0,
+    why: "An empty tuple repeated any number of times is still an empty tuple. Its length is 0.",
+    hi: "Khaali dabbe ki do copy bhi khaali hi rahegi." },
+  { tag: "MCQ 10", q: "What will be the output?", code: "tp = (5)\ntp1 = tp * 2\nprint(len(tp1))",
+    opts: ["Error", "0", "2", "1"], ans: 0,
+    why: "No comma, so tp is the integer 5. tp1 becomes 10, and len() fails on a number: object of type 'int' has no len().",
+    hi: "Comma nahi toh tuple nahi. Yeh sirf number 5 hai." },
+  { tag: "MCQ 11", q: "What will be the output?", code: "tp = (5,)\ntp1 = tp * 2\nprint(len(tp1))",
+    opts: ["2", "0", "1", "Error"], ans: 0,
+    why: "With the comma, tp is a tuple. * repeats it, so tp1 is (5, 5) and its length is 2.",
+    hi: "Ek chhote comma se poora jawab badal gaya." },
+  { tag: "MCQ 12", q: "Which two statements give the same output?", cells: [5, 3, 1, 9, 0],
+    code: "tp = (5, 3, 1, 9, 0)\n(i)   print(tp[:-1])\n(ii)  print(tp[0:5])\n(iii) print(tp[0:4])\n(iv)  print(tp[-4:])",
+    opts: ["(i) and (iii)", "(i) and (ii)", "(ii) and (iv)", "(i) and (iv)"], ans: 0, plain: true,
+    why: "Both (i) and (iii) give (5, 3, 1, 9). Index -1 is the same place as index 4 here, and the stop index is not included.",
+    hi: "Slice mein stop wala index kabhi shamil nahi hota." },
+  { tag: "MCQ 13", q: "What is the output?", cells: [10, 20, 30, 40, 50, 50, 70],
+    code: "t = (10, 20, 30, 40, 50, 50, 70)\nprint(t[5:-1])",
+    opts: ["(50,)", "()", "(50, 70)", "(50, 50, 70)"], ans: 0,
+    why: "Length is 7, so t[5:-1] is the same as t[5:6]. That is only the element at index 5, which is 50.",
+    hi: "-1 ko pehle seedhe index mein badlo: 7 - 1 = 6." },
+  { tag: "MCQ 14", q: "What is the output?", cells: [10, 20, 30, 40, 50, 60, 70],
+    code: "t = (10, 20, 30, 40, 50, 60, 70)\nprint(t[5:-1])",
+    opts: ["(60,)", "()", "(60, 70)", "(10, 20, 30, 40, 50)"], ans: 0,
+    why: "t[5:-1] is t[5:6], so only the element at index 5, which is 60. Note: the options printed in the book have a misprint, the right answer (60,) is not among them.",
+    hi: "Book mein galti ho sakti hai, apna step khud check karo." },
+  { tag: "MCQ 15", q: "Which function cannot be used with nested tuples?",
+    opts: ["sum()", "index()", "count()", "max()"], ans: 0,
+    why: "sum() needs numeric elements. A nested tuple has at least one tuple as an element, so sum() raises a TypeError.",
+    hi: "Number aur dabbe ko jod nahi sakte." }
+];
+var QS = QS1;
+
+var state = { set: 1, order: [], pos: 0, score: 0, streak: 0, best: 0, missed: [] };
+function startSet(n) {
+  state.set = n;
+  QS = n === 2 ? QS2 : QS1;
+  document.getElementById("sub").textContent = "Class 11 Python, Tuples sheet, page " + n;
+  newGame(allIndices());
+  window.scrollTo(0, 0);
+}
 var card = document.getElementById("card");
 
 function el(tag, cls, text) {
@@ -257,7 +349,97 @@ function strip(values) {
   box.appendChild(el("p", "strip-note", "Top row: index from the front. Bottom row: index from the back."));
   return box;
 }
+function lesson(title, parts) {
+  var s = el("section", "lesson");
+  s.appendChild(el("h3", "", title));
+  parts.forEach(function (p) { s.appendChild(p); });
+  return s;
+}
+function ways(list) {
+  var g = el("div", "ways");
+  list.forEach(function (w) {
+    var d = el("div", "way");
+    d.appendChild(el("pre", "", w[0]));
+    d.appendChild(el("small", "", w[1]));
+    g.appendChild(d);
+  });
+  return g;
+}
+function showIntro() {
+  state.inIntro = true;
+  hud();
+  var started = state.pos > 0 || state.answered;
+  card.textContent = "";
+  card.appendChild(el("div", "tag", "Read this first  ·  2 minutes"));
+  card.appendChild(el("h2", "", "How tuples work"));
+
+  card.appendChild(lesson("1. A tuple keeps many values in one variable, in order", [
+    el("pre", "", "t = (10, 20, 30)"),
+    strip([10, 20, 30]),
+    el("p", "", "Each value has an index. Counting starts at 0. So t[0] is 10 and t[-1] is 30."),
+    el("p", "hi", "Jaise train ke dibbe: har dibbe ka number fix hai, aur ginti 0 se shuru hoti hai.")
+  ]));
+
+  card.appendChild(lesson("2. A tuple cannot be changed (immutable)", [
+    el("pre", "", "t[0] = 99\n# TypeError: 'tuple' object does not support item assignment"),
+    el("p", "", "You cannot change, add or remove an element. To get a different tuple, make a new one."),
+    el("pre", "", "t = t + (40,)\n# t is now (10, 20, 30, 40), a new tuple"),
+    el("p", "hi", "Tuple sealed dabba hai, list khula dabba. Sealed dabbe ko badalna ho toh naya dabba pack karo.")
+  ]));
+
+  card.appendChild(lesson("3. Different ways of writing a tuple", [
+    ways([
+      ["t = (1, 2, 3)", "With round brackets. The most common way."],
+      ["t = 1, 2, 3", "Without brackets. The commas make the tuple, brackets are optional."],
+      ["t = tuple([1, 2, 3])\nt = tuple(\"abc\")     # ('a', 'b', 'c')", "With tuple(), from a list, a string or any other sequence."],
+      ["t = (5,)", "One element only. The comma is a must. (5) without a comma is just the number 5."],
+      ["t = ()\nt = tuple()", "Empty tuple. Two ways."],
+      ["t = (1, \"python\", 2.5, (3, 4))", "Mixed types are fine. A tuple inside a tuple is called a nested tuple."]
+    ]),
+    el("p", "hi", "Yaad rakho: bracket nahi, comma tuple banata hai.")
+  ]));
+
+  card.appendChild(lesson("4. What + and * do", [
+    el("pre", "", "(1, 2) + (3, 4)   # (1, 2, 3, 4)   joins\n(1, 2) * 2        # (1, 2, 1, 2)   repeats\n(1, 2) + 5        # TypeError\n(1, 2) * (3, 4)   # TypeError"),
+    el("p", "", "+ joins a tuple only with another tuple. * repeats a tuple only with a whole number.")
+  ]));
+
+  card.appendChild(lesson("5. Slicing: taking a part of a tuple", [
+    el("pre", "", "t = (10, 20, 30, 40, 50)\nt[1:3]    # (20, 30)\nt[:2]     # (10, 20)\nt[2:]     # (30, 40, 50)\nt[:-1]    # (10, 20, 30, 40)"),
+    el("p", "", "t[start:stop] starts at index start and ends just before index stop. The stop index is not included."),
+    el("p", "hi", "\"1 se 3 tak\" matlab index 1 aur 2. Index 3 shamil nahi.")
+  ]));
+
+  var row = el("div", "row");
+  function setBtn(n, cls, label) {
+    var b = el("button", cls, label);
+    b.type = "button";
+    b.addEventListener("click", function () { startSet(n); });
+    row.appendChild(b);
+  }
+  if (started) {
+    var go = el("button", "btn", "Back to the quiz");
+    go.type = "button";
+    go.addEventListener("click", resumeQuiz);
+    row.appendChild(go);
+    var other = state.set === 1 ? 2 : 1;
+    setBtn(other, "btn ghost", "Switch to Page " + other + " quiz");
+  } else {
+    setBtn(1, "btn", "Start Page 1 quiz (" + QS1.length + ")");
+    setBtn(2, "btn ghost", "Start Page 2 quiz (" + QS2.length + ")");
+  }
+  card.appendChild(row);
+  window.scrollTo(0, 0);
+}
+function resumeQuiz() {
+  state.inIntro = false;
+  if (state.answered) { state.pos++; state.answered = false; }
+  if (state.pos >= state.order.length) showEnd(); else showQuestion();
+  window.scrollTo(0, 0);
+}
 function showQuestion() {
+  state.inIntro = false;
+  state.answered = false;
   hud();
   var qi = state.order[state.pos];
   var q = QS[qi];
@@ -280,6 +462,7 @@ function showQuestion() {
 }
 function answer(btn, ok, q, qi, opts) {
   var correctText = q.opts[q.ans];
+  state.answered = true;
   Array.prototype.forEach.call(opts.children, function (b) {
     b.disabled = true;
     if (b.firstChild.textContent === correctText) {
@@ -305,6 +488,7 @@ function answer(btn, ok, q, qi, opts) {
   next.type = "button";
   next.addEventListener("click", function () {
     state.pos++;
+    state.answered = false;
     if (state.pos >= state.order.length) showEnd(); else showQuestion();
   });
   fb.appendChild(next);
@@ -316,6 +500,8 @@ function answer(btn, ok, q, qi, opts) {
   next.focus();
 }
 function showEnd() {
+  state.inIntro = false;
+  state.answered = false;
   hud();
   var total = state.order.length;
   card.textContent = "";
@@ -323,7 +509,7 @@ function showEnd() {
   var big = el("div", "big", String(state.score));
   big.appendChild(el("small", "", " / " + total));
   card.appendChild(big);
-  var msg = state.score === total ? "Full marks. Page 1 is done, move to page 2."
+  var msg = state.score === total ? (state.set === 1 ? "Full marks. Page 1 is done, move to page 2." : "Full marks. Page 2 is done.")
     : state.score >= total * 0.7 ? "Good going. Fix the ones below and you are set."
     : "Read the ones below once, then play them again.";
   card.appendChild(el("h2", "", msg));
@@ -350,6 +536,11 @@ function showEnd() {
   all.type = "button";
   all.addEventListener("click", function () { newGame(shuffle(allIndices())); });
   row.appendChild(all);
+  var otherSet = state.set === 1 ? 2 : 1;
+  var sw = el("button", "btn ghost", "Go to Page " + otherSet + " quiz");
+  sw.type = "button";
+  sw.addEventListener("click", function () { startSet(otherSet); });
+  row.appendChild(sw);
   card.appendChild(row);
 }
 var resetBtn = document.getElementById("resetBtn");
@@ -374,17 +565,25 @@ resetBtn.addEventListener("click", function () {
 function start(data) {
   state.best = loadBest();
   if (data && data.order && data.order.length) {
+    state.set = data.set === 2 ? 2 : 1;
+    QS = state.set === 2 ? QS2 : QS1;
+    document.getElementById("sub").textContent = "Class 11 Python, Tuples sheet, page " + state.set;
     state.order = data.order; state.pos = data.pos || 0; state.score = data.score || 0;
     state.streak = data.streak || 0; state.missed = data.missed || [];
     if (state.pos >= state.order.length) showEnd(); else showQuestion();
   } else {
-    newGame(allIndices());
+    state.order = allIndices();
+    state.pos = 0; state.score = 0; state.streak = 0; state.missed = [];
+    showIntro();
   }
 }
+document.getElementById("notesBtn").addEventListener("click", function () {
+  if (!state.inIntro) showIntro();
+});
 try {
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
     window.claude.hot.snapshot(function () {
-      return { order: state.order, pos: state.pos, score: state.score, streak: state.streak, missed: state.missed };
+      return { set: state.set, order: state.order, pos: state.pos, score: state.score, streak: state.streak, missed: state.missed };
     });
   }
 } catch (e) {}
