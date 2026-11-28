@@ -289,12 +289,185 @@ var QS2 = [
     why: "sum() needs numeric elements. A nested tuple has at least one tuple as an element, so sum() raises a TypeError.",
     hi: "Number aur dabbe ko jod nahi sakte." }
 ];
+var QS3 = [
+  { tag: "Blank 4", q: "The * operator used with a tuple and an integer gives a ______ tuple.", plain: true,
+    opts: ["replicated", "concatenated", "nested", "sorted"], ans: 0,
+    why: "* repeats (replicates) the tuple. (1, 2) * 2 gives (1, 2, 1, 2). The + operator is the one that gives a concatenated tuple.",
+    hi: "* photocopy karta hai, + jodta hai." },
+  { tag: "Blank 5", q: "To create a single element tuple storing 5, you write:",
+    opts: ["t = (5,)", "t = (5)", "t = [5]", "t = {5}"], ans: 0,
+    why: "The comma makes it a tuple. (5) is just the number 5.",
+    hi: "Ek element, phir bhi comma zaroori." },
+  { tag: "Blank 9", q: "sorted() sorts the elements of a tuple and returns a ______.", plain: true,
+    opts: ["list", "tuple", "string", "dictionary"], ans: 0,
+    why: "sorted((3, 1, 2)) gives [1, 2, 3]. The answer comes back as a list, not a tuple. The original tuple stays the same.",
+    hi: "Tuple ko chhed nahi sakte, isliye sorted() nayi list bana kar deta hai." },
+  { tag: "True/False 2", q: "True or False: The elements in a tuple can be deleted.", plain: true,
+    opts: ["False", "True"], ans: 0,
+    why: "Tuples are immutable. You cannot delete a single element. del t[0] gives a TypeError.",
+    hi: "Sealed dabbe se ek cheez nikaal nahi sakte." },
+  { tag: "True/False 4", q: "True or False: A tuple cannot store other tuples in it.", plain: true,
+    opts: ["False", "True"], ans: 0,
+    why: "A tuple can store other tuples. For example (1, (2, 3)).",
+    hi: "Dabbe ke andar dabba rakh sakte ho." },
+  { tag: "True/False 5", q: "True or False: A tuple storing other tuples in it is called a nested tuple.", plain: true,
+    opts: ["True", "False"], ans: 0,
+    why: "Yes. (1, (2, 3)) is a nested tuple.",
+    hi: "Nested matlab ek ke andar ek." },
+  { tag: "True/False 6", q: "True or False: A tuple that sits inside another tuple counts as a single element.", plain: true,
+    code: "t = (1, (2, 3))\nprint(len(t))",
+    opts: ["True", "False"], ans: 0,
+    why: "The inner tuple (2, 3) is one element of t. So len(t) is 2, not 3.",
+    hi: "Andar wala poora dabba ek hi cheez gina jaata hai." },
+  { tag: "True/False 7", q: "True or False: A tuple cannot have negative indexing.", plain: true,
+    opts: ["False", "True"], ans: 0,
+    why: "Negative indexing works. t[-1] is the last element, t[-2] is the second last.",
+    hi: "-1 matlab peeche se pehla." },
+  { tag: "True/False 8", q: "True or False: With tuple(), the argument passed must be of sequence type.", plain: true,
+    opts: ["True", "False"], ans: 0,
+    why: "tuple() needs a sequence like a list, string or tuple. tuple(5) gives a TypeError because 5 is not a sequence.",
+    hi: "tuple() ko poori line chahiye, akela number nahi." },
+  { tag: "True/False 9", q: "True or False: All tuple functions work identically with nested tuples.", plain: true,
+    opts: ["False", "True"], ans: 0,
+    why: "Some functions fail on nested tuples. For example sum() cannot add a number and a tuple.",
+    hi: "Nested tuple par har function nahi chalta." },
+  { tag: "True/False 10", q: "True or False: max() and min() work with all types of nested tuples.", plain: true,
+    opts: ["False", "True"], ans: 0,
+    why: "max() and min() need elements that can be compared with each other. A number and a tuple cannot be compared.",
+    hi: "Aam aur santra ki tulna nahi hoti." },
+  { tag: "Type A Q2", q: "What does a * 3 give?", code: "a = (1, 2, 3)\nprint(a * 3)",
+    opts: ["(1, 2, 3, 1, 2, 3, 1, 2, 3)", "((1, 2, 3), (1, 2, 3), (1, 2, 3))", "(3, 6, 9)", "TypeError"], ans: 0,
+    why: "a * 3 repeats the elements three times in one flat tuple.",
+    hi: "Teen baar photocopy, ek hi line mein." },
+  { tag: "Type A Q2", q: "What does (a, a, a) give?", code: "a = (1, 2, 3)\nprint((a, a, a))",
+    opts: ["((1, 2, 3), (1, 2, 3), (1, 2, 3))", "(1, 2, 3, 1, 2, 3, 1, 2, 3)", "(3, 6, 9)", "(a, a, a)"], ans: 0,
+    why: "(a, a, a) makes a nested tuple with three elements, and each element is the tuple a. This is different from a * 3.",
+    hi: "Yahan teen dabbe ek bade dabbe mein rakhe gaye hain." },
+  { tag: "Type A Q2", q: "Is a * 3 equivalent to a + a + a?", plain: true, code: "a = (1, 2, 3)",
+    opts: ["Yes, both give (1, 2, 3, 1, 2, 3, 1, 2, 3)", "No, a + a + a gives (3, 6, 9)", "No, a + a + a gives a nested tuple", "No, a + a + a gives an error"], ans: 0,
+    why: "Joining a three times and repeating a three times give the same flat tuple.",
+    hi: "Teen baar jodo ya teen se guna karo, baat ek hi hai." },
+  { tag: "Type A Q2", q: "What does a[1:1] give?", cells: [1, 2, 3], code: "a = (1, 2, 3)\nprint(a[1:1])",
+    opts: ["()", "(2,)", "(1,)", "IndexError"], ans: 0,
+    why: "Start and stop are the same, so the range is empty. You get an empty tuple.",
+    hi: "1 se 1 tak mein kuch aata hi nahi." },
+  { tag: "Type A Q2", q: "What does a[1:2] give?", cells: [1, 2, 3], code: "a = (1, 2, 3)\nprint(a[1:2])",
+    opts: ["(2,)", "()", "(2, 3)", "2"], ans: 0,
+    why: "It takes index 1 only, because stop index 2 is not included. The answer is a tuple with one element, so it prints with a comma.",
+    hi: "Slice hamesha tuple deta hai, akela number nahi." },
+  { tag: "Type A Q3", q: "Does the slice operator always produce a new tuple?", plain: true,
+    opts: ["No. If the slice gives the whole tuple, like a[:], the same tuple is returned", "Yes, every slice is a brand new tuple", "No, slicing changes the original tuple", "Yes, and the original is deleted"], ans: 0,
+    why: "When the slice covers the full tuple, Python does not make a copy. It returns the original tuple.",
+    hi: "Poora dabba maanga toh wahi dabba wapas mil jaata hai." },
+  { tag: "Type A Q4", q: "What does this print?", code: "t = (\"a\")\nprint(type(t))",
+    opts: ["<class 'str'>", "<class 'tuple'>", "<class 'list'>", "SyntaxError"], ans: 0,
+    why: "No comma, so Python treats (\"a\") as the string \"a\". For a tuple you must write (\"a\",).",
+    hi: "Comma nahi toh tuple nahi." },
+  { tag: "Type A Q5", q: "Are T1 and T2 the same?", plain: true, code: "T1 = 3, 4, 5\nT2 = (3, 4, 5)",
+    opts: ["Yes, both are the tuple (3, 4, 5)", "No, T1 is an integer", "No, T1 is a list", "No, T1 gives a SyntaxError"], ans: 0,
+    why: "Brackets are optional when a tuple has many values. Both lines make the same tuple.",
+    hi: "Bracket lagao ya na lagao, comma se tuple ban jaata hai." },
+  { tag: "Type A Q5", q: "Are T3 and T4 the same?", plain: true, code: "T3 = (3, 4, 5)\nT4 = ((3, 4, 5))",
+    opts: ["Yes, extra brackets do not make a nested tuple", "No, T4 is a nested tuple", "No, T4 is a list", "No, T4 gives an error"], ans: 0,
+    why: "((3, 4, 5)) is just (3, 4, 5). For a nested tuple you need a comma: ((3, 4, 5),).",
+    hi: "Extra bracket ka koi asar nahi, comma ka hota hai." },
+  { tag: "Type A Q6", q: "What does this print?", code: "tuple = ('t', 'p', 'l')\nprint(\"tuple\")",
+    opts: ["tuple", "('t', 'p', 'l')", "('t', 'u', 'p', 'l', 'e')", "TypeError"], ans: 0,
+    why: "\"tuple\" in quotes is a string. A string is printed as it is.",
+    hi: "Quotes ke andar jo hai woh sirf text hai." },
+  { tag: "Type A Q6", q: "What does this print?", code: "tuple = ('t', 'p', 'l')\nprint(tuple(\"tuple\"))",
+    opts: ["TypeError: 'tuple' object is not callable", "('t', 'u', 'p', 'l', 'e')", "('t', 'p', 'l')", "tuple"], ans: 0,
+    why: "The name tuple now points to our own variable. So it can no longer be used as the tuple() function.",
+    hi: "Variable ka naam tuple rakhoge toh asli tuple() kho jaayega. Aisa naam mat rakho." },
+  { tag: "Type A Q7", q: "Which line creates an empty tuple?",
+    opts: ["t = tuple()", "t = (,)", "t = [ ]", "t = { }"], ans: 0,
+    why: "Two ways to make an empty tuple: t = () and t = tuple(). [ ] is an empty list and { } is an empty dictionary.",
+    hi: "Khaali dabba: () ya tuple()." }
+];
+
+var QS4 = [
+  { tag: "Type A Q9", q: "What does this print?", code: "t = (1, 2, 3)\nt_append = t + (4,)\nprint(t)",
+    opts: ["(1, 2, 3)", "(1, 2, 3, 4)", "(4, 1, 2, 3)", "TypeError"], ans: 0,
+    why: "The + operator makes a new tuple. The original t is not changed. The new tuple (1, 2, 3, 4) is in t_append.",
+    hi: "Purana dabba waisa hi rehta hai, naya dabba alag banta hai." },
+  { tag: "Type A Q10", q: "When would you prefer a tuple over a list?", plain: true,
+    opts: ["When the data should not change by accident", "When you need to append items often", "When you need to delete items often", "When you need to sort the data in place"], ans: 0,
+    why: "Tuples are immutable, so the data stays safe. They are also faster to access than lists.",
+    hi: "Jo cheez badalni nahi, jaise hafte ke din, usse tuple mein rakho." },
+  { tag: "Type A Q10", q: "Which one can be used as a key in a dictionary?", plain: true,
+    opts: ["A tuple like (1, 2)", "A list like [1, 2]", "Both of them", "Neither of them"], ans: 0,
+    why: "Tuples can be dictionary keys and set elements because they cannot change. Lists cannot.",
+    hi: "Key woh hi ban sakta hai jo badle nahi." },
+  { tag: "Type A Q11", q: "What is the difference between (30) and (30,)?", plain: true,
+    opts: ["(30) is the integer 30, (30,) is a single element tuple", "Both are tuples", "Both are integers", "(30) is a tuple, (30,) is an error"], ans: 0,
+    why: "(30) is treated as an integer expression. The comma in (30,) makes it a tuple.",
+    hi: "Farak sirf ek comma ka hai." },
+  { tag: "Type A Q12", q: "What happens here?", code: "print(sum((\"a\", \"b\")))",
+    opts: ["TypeError", "ab", "0", "('a', 'b')"], ans: 0,
+    why: "sum() works only with numbers. It cannot add an integer and a string.",
+    hi: "sum() ko sirf numbers chahiye." },
+  { tag: "Type A Q12", q: "What happens here?", code: "print(sum((1, 2, (3, 4))))",
+    opts: ["TypeError", "10", "3", "(4, 6)"], ans: 0,
+    why: "The tuple is nested. sum() cannot add the number 3 and the tuple (3, 4).",
+    hi: "Number aur dabbe ko jod nahi sakte." },
+  { tag: "Type A Q13", q: "Do min() and max() always work for tuples?", plain: true,
+    opts: ["No, the elements must be of the same comparable type", "Yes, always", "No, they never work on tuples", "Yes, but only on empty tuples"], ans: 0,
+    why: "max((1, 5, 3)) works. max((1, \"a\")) gives a TypeError because a number and a string cannot be compared.",
+    hi: "Tulna ek jaisi cheezon mein hi hoti hai." },
+  { tag: "Type A Q14", q: "What does this print?", code: "tuple = (1, 3, 5, 7, 9)\nprint(4 in tuple)",
+    opts: ["False", "True", "ValueError", "-1"], ans: 0,
+    why: "in only checks if the element is present. 4 is not in the tuple, so it gives False. It never gives an error.",
+    hi: "in sirf haan ya na batata hai." },
+  { tag: "Type A Q14", q: "What does this print?", cells: [1, 3, 5, 7, 9], code: "tuple = (1, 3, 5, 7, 9)\nprint(tuple.index(3))",
+    opts: ["1", "3", "2", "True"], ans: 0,
+    why: "index() gives the position of the first occurrence. The value 3 sits at index 1.",
+    hi: "index() pata batata hai, yaani kaunse number ke dabbe mein hai." },
+  { tag: "Type A Q14", q: "What happens here?", code: "tuple = (1, 3, 5, 7, 9)\nprint(tuple.index(2))",
+    opts: ["ValueError: tuple.index(x): x not in tuple", "False", "-1", "None"], ans: 0,
+    why: "index() raises an error when the element is not found. This is the main difference from in, which gives False.",
+    hi: "Cheez na mile toh in bolta hai False, index() error deta hai." },
+  { tag: "Type A Q15", q: "How are in and index() different?", plain: true,
+    opts: ["in gives True or False, index() gives the position", "in gives the position, index() gives True or False", "Both give the position", "Both give True or False"], ans: 0,
+    why: "Both search for a value in a tuple. in tells whether it exists. index() tells where it is.",
+    hi: "in: hai ya nahi. index(): kahan hai." },
+  { tag: "Type B Q1(a)", q: "What is the output?", code: "plane = (\"Passengers\", \"Luggage\")\nplane[1] = \"Snakes\"",
+    opts: ["TypeError: 'tuple' object does not support item assignment", "(\"Passengers\", \"Snakes\")", "(\"Snakes\", \"Luggage\")", "IndexError"], ans: 0,
+    why: "Tuples are immutable, so item assignment is not supported.",
+    hi: "Sealed dabbe ka saman badal nahi sakte." },
+  { tag: "Type B Q1(b)", q: "What are a, b and c?", code: "(a, b, c) = (1, 2, 3)",
+    opts: ["a = 1, b = 2, c = 3", "a = (1, 2, 3), b and c are empty", "a = 3, b = 2, c = 1", "ValueError"], ans: 0,
+    why: "This is tuple unpacking. Values on the right are given to the variables on the left by position.",
+    hi: "Jaise teen bachchon ko line se ek ek toffee baant di." },
+  { tag: "Type B Q1(c)", q: "What happens here?", code: "(a, b, c, d) = (1, 2, 3)",
+    opts: ["ValueError: not enough values to unpack (expected 4, got 3)", "a = 1, b = 2, c = 3, d = None", "a = 1, b = 2, c = 3, d = 0", "TypeError"], ans: 0,
+    why: "Unpacking needs the same number of variables and values. Here there are 4 variables but only 3 values.",
+    hi: "Chaar bachche aur teen toffee. Python error de deta hai." },
+  { tag: "Type B Q1(d)", q: "What happens here?", code: "a, b, c, d = (1, 2, 3)",
+    opts: ["ValueError, same as with brackets on the left", "It works because there are no brackets on the left", "SyntaxError", "a becomes (1, 2, 3)"], ans: 0,
+    why: "Brackets on the left side are optional. The count still does not match, so it is the same ValueError.",
+    hi: "Bracket hatane se ginti nahi badalti." },
+  { tag: "Type B Q1(e)", q: "What are b and q?", code: "t1 = (1, 2.0, 3, 4.0, 5)\na, b, c, d, e = (p, q, r, s, t) = t1",
+    opts: ["Both are 2.0 (float)", "b is 2.0 and q is 2", "Both are 2 (int)", "ValueError"], ans: 0,
+    why: "t1 is unpacked into both variable lists. b and q both take the second value, 2.0, and its type stays float.",
+    hi: "Dono line ko same toffee mili, same number par." },
+  { tag: "Type B Q1", q: "What does this print?", code: "t = ('a',)\nprint(type(t))",
+    opts: ["<class 'tuple'>", "<class 'str'>", "<class 'list'>", "<class 'int'>"], ans: 0,
+    why: "The comma makes it a single element tuple.",
+    hi: "Comma hai toh tuple hai." },
+  { tag: "Type B Q1", q: "What does this print?", code: "t = (4)\nprint(type(t))",
+    opts: ["<class 'int'>", "<class 'tuple'>", "<class 'str'>", "<class 'float'>"], ans: 0,
+    why: "No comma, so it is an integer, not a tuple.",
+    hi: "Comma nahi toh sirf number." }
+];
+
+var SETS = { 1: QS1, 2: QS2, 3: QS3, 4: QS4 };
+var SET_COUNT = 4;
 var QS = QS1;
 
 var state = { set: 1, order: [], pos: 0, score: 0, streak: 0, best: 0, missed: [] };
 function startSet(n) {
   state.set = n;
-  QS = n === 2 ? QS2 : QS1;
+  QS = SETS[n] || QS1;
   document.getElementById("sub").textContent = "Class 11 Python, Tuples sheet, page " + n;
   newGame(allIndices());
   window.scrollTo(0, 0);
@@ -410,6 +583,12 @@ function showIntro() {
     el("p", "hi", "\"1 se 3 tak\" matlab index 1 aur 2. Index 3 shamil nahi.")
   ]));
 
+  card.appendChild(lesson("6. Unpacking and searching", [
+    el("pre", "", "a, b, c = (1, 2, 3)     # a = 1, b = 2, c = 3\n\nt = (1, 3, 5)\n3 in t        # True\n4 in t        # False\nt.index(3)    # 1\nt.index(4)    # ValueError"),
+    el("p", "", "Unpacking gives each value to one variable, so the counts must match. in tells if a value is present. index() tells its position and gives an error if the value is missing."),
+    el("p", "hi", "in poochta hai \"hai ya nahi\", index() poochta hai \"kahan hai\".")
+  ]));
+
   var row = el("div", "row");
   function setBtn(n, cls, label) {
     var b = el("button", cls, label);
@@ -422,13 +601,15 @@ function showIntro() {
     go.type = "button";
     go.addEventListener("click", resumeQuiz);
     row.appendChild(go);
-    var other = state.set === 1 ? 2 : 1;
-    setBtn(other, "btn ghost", "Switch to Page " + other + " quiz");
+    for (var n = 1; n <= SET_COUNT; n++) {
+      if (n !== state.set) setBtn(n, "btn ghost", "Switch to Page " + n + " (" + SETS[n].length + ")");
+    }
   } else {
-    setBtn(1, "btn", "Start Page 1 quiz (" + QS1.length + ")");
-    setBtn(2, "btn ghost", "Start Page 2 quiz (" + QS2.length + ")");
+    for (var m = 1; m <= SET_COUNT; m++) {
+      setBtn(m, m === 1 ? "btn" : "btn ghost", "Page " + m + " quiz (" + SETS[m].length + ")");
+    }
   }
-  card.appendChild(row);
+  card.appendChild(lesson("Pick a quiz", [row]));
   window.scrollTo(0, 0);
 }
 function resumeQuiz() {
@@ -509,7 +690,7 @@ function showEnd() {
   var big = el("div", "big", String(state.score));
   big.appendChild(el("small", "", " / " + total));
   card.appendChild(big);
-  var msg = state.score === total ? (state.set === 1 ? "Full marks. Page 1 is done, move to page 2." : "Full marks. Page 2 is done.")
+  var msg = state.score === total ? (state.set < SET_COUNT ? "Full marks. Page " + state.set + " is done, move to page " + (state.set + 1) + "." : "Full marks. Page " + state.set + " is done.")
     : state.score >= total * 0.7 ? "Good going. Fix the ones below and you are set."
     : "Read the ones below once, then play them again.";
   card.appendChild(el("h2", "", msg));
@@ -536,7 +717,7 @@ function showEnd() {
   all.type = "button";
   all.addEventListener("click", function () { newGame(shuffle(allIndices())); });
   row.appendChild(all);
-  var otherSet = state.set === 1 ? 2 : 1;
+  var otherSet = state.set < SET_COUNT ? state.set + 1 : 1;
   var sw = el("button", "btn ghost", "Go to Page " + otherSet + " quiz");
   sw.type = "button";
   sw.addEventListener("click", function () { startSet(otherSet); });
@@ -565,8 +746,8 @@ resetBtn.addEventListener("click", function () {
 function start(data) {
   state.best = loadBest();
   if (data && data.order && data.order.length) {
-    state.set = data.set === 2 ? 2 : 1;
-    QS = state.set === 2 ? QS2 : QS1;
+    state.set = SETS[data.set] ? data.set : 1;
+    QS = SETS[state.set];
     document.getElementById("sub").textContent = "Class 11 Python, Tuples sheet, page " + state.set;
     state.order = data.order; state.pos = data.pos || 0; state.score = data.score || 0;
     state.streak = data.streak || 0; state.missed = data.missed || [];
