@@ -63,10 +63,25 @@ h1 span { color: var(--accent); }
 .lesson { display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed var(--line); padding-top: 14px; }
 .lesson h3 { font-family: var(--display); font-weight: 800; font-size: 1.08rem; margin: 0; }
 .lesson p { margin: 0; }
-.lesson .hi { color: var(--muted); font-style: italic; }
 .ways { display: grid; gap: 10px; }
 .way { display: grid; gap: 3px; min-width: 0; }
 .way small { color: var(--muted); font-size: 0.85rem; }
+pre.fill { line-height: 2.2; font-size: 0.8rem; }
+.blank { font: inherit; min-width: 3.4em; padding: 2px 8px; margin: 0 2px; border: 2px dashed var(--accent); border-radius: 6px; background: transparent; color: var(--code-ink); cursor: pointer; }
+.blank.active { border-style: solid; background: var(--accent); color: var(--accent-ink); }
+.blank.right { border: 2px solid var(--good); background: var(--good-bg); color: var(--ink); }
+.blank.wrong { border: 2px solid var(--bad); background: var(--bad-bg); color: var(--ink); }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-family: var(--mono); font-size: 0.95rem; padding: 8px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.pnav { display: flex; flex-wrap: wrap; gap: 6px; }
+.pnum { font: inherit; font-family: var(--mono); font-size: 0.8rem; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.pnum.done { background: var(--good-bg); border-color: var(--good); }
+.pnum.cur { border: 2px solid var(--accent); font-weight: 700; }
+.hint { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.steps { display: grid; gap: 12px; }
+.step { display: grid; gap: 4px; min-width: 0; }
+.step p { margin: 0; }
 .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
@@ -100,7 +115,7 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fb .verdict.ok { color: var(--good); }
 .fb .verdict.no { color: var(--bad); }
 .fb p { margin: 0; }
-.fb .hi { color: var(--muted); font-style: italic; }
+.tip { color: var(--muted); font-style: italic; }
 .btn {
   font: inherit; font-family: var(--display); font-weight: 800; font-size: 1.05rem;
   background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 13px 18px; cursor: pointer;
@@ -140,79 +155,79 @@ var QS1 = [
   { tag: "Q1", q: "Why are tuples called immutable?", plain: true,
     opts: ["Their elements cannot be changed in place", "They can hold only numbers", "They cannot be printed", "They can hold only one element"], ans: 0,
     why: "Once a tuple is made, you cannot change, add or remove its elements in place.",
-    hi: "Tuple ek sealed dabba hai. Ek baar pack ho gaya, toh andar ka saman badal nahi sakte." },
+    tip: "Think of a tuple as a sealed box. Once it is packed, the contents cannot be changed." },
   { tag: "Q2", q: "Which is the mutable counterpart of a tuple?", plain: true,
     opts: ["List", "String", "Integer", "Float"], ans: 0,
     why: "A list holds a sequence of values just like a tuple, but a list can be changed.",
-    hi: "List khula dabba hai, tuple sealed dabba." },
+    tip: "A list is an open box. A tuple is a sealed box." },
   { tag: "Q3", q: "Which line does NOT create a tuple?",
     opts: ["tup = [1, 2, 3]", "tup = (1, 2, 3)", "tup = 1, 2, 3", "tup = tuple([1, 2, 3, 4])"], ans: 0,
     why: "Square brackets make a list. The other three are the three ways to make a tuple: with brackets, without brackets, and with tuple().",
-    hi: "[ ] matlab list. Tuple ke liye comma chahiye, gol bracket optional hai." },
+    tip: "[ ] always means a list. A tuple needs commas, and its round brackets are optional." },
   { tag: "Q3", q: "What does this print?", code: "tup = 1, 2, 3\nprint(type(tup))",
     opts: ["<class 'tuple'>", "<class 'int'>", "<class 'list'>", "SyntaxError"], ans: 0,
     why: "Parentheses are optional. Values separated by commas make a tuple.",
-    hi: "Comma hi tuple banata hai, bracket nahi." },
+    tip: "The comma makes the tuple, not the brackets." },
   { tag: "Q4", q: "Do all elements of a tuple have to be the same type?", plain: true,
     opts: ["No, a tuple can mix any data types", "Yes, all must be integers", "Yes, all must be strings", "Only numbers can be mixed"], ans: 0,
     why: "A tuple can hold integers, strings, floats, lists, even other tuples, all together.",
-    hi: "Jaise ek tiffin mein roti, sabzi aur achaar sab saath aa sakte hain." },
+    tip: "Like a lunch box that holds different kinds of food together." },
   { tag: "Q5", q: "What does this print?", code: "tup = (\"python\", \"tuple\", \"computer\")\nprint(tup[1])",
     opts: ["tuple", "python", "computer", "IndexError"], ans: 0,
     why: "Index starts at 0. So tup[0] is python and tup[1] is tuple.",
-    hi: "Ginti 0 se shuru hoti hai, 1 se nahi." },
+    tip: "Counting starts at 0, not at 1." },
   { tag: "Q6", q: "Which line creates the tuple (0, 1, 2)?",
     opts: ["tup = (0, 1, 2)", "tup = [0, 1, 2]", "tup = {0, 1, 2}", "tup = \"0, 1, 2\""], ans: 0,
     why: "Round brackets with commas make a tuple. [ ] is a list, { } is a set, and quotes make a string.",
-    hi: "Bracket dekh ke pehchano: ( ) tuple, [ ] list, { } set." },
+    tip: "Spot it by the bracket: ( ) tuple, [ ] list, { } set." },
   { tag: "Q7", q: "a[0] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
     opts: ["5", "0", "4", "IndexError"], ans: 0,
     why: "a[0] is the first element, which is 5.",
-    hi: "Pehla dabba index 0 par hota hai." },
+    tip: "The first box is always at index 0." },
   { tag: "Q7", q: "a[a[0]] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
     opts: ["0", "5", "4", "IndexError"], ans: 0,
     why: "Solve the inside first. a[0] is 5, so it becomes a[5], which is 0.",
-    hi: "Hamesha andar wala bracket pehle solve karo." },
+    tip: "Always solve the innermost bracket first." },
   { tag: "Q7", q: "a[a[-1]] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
     opts: ["5", "0", "1", "IndexError"], ans: 0,
     why: "a[-1] is the last element, 0. So it becomes a[0], which is 5.",
-    hi: "-1 matlab peeche se pehla, yaani last element." },
+    tip: "-1 means the first from the back, which is the last element." },
   { tag: "Q7", q: "a[a[a[a[2]+1]]] gives?", cells: A, code: "a = (5, 4, 3, 2, 1, 0)",
     opts: ["1", "4", "3", "0"], ans: 0,
     why: "a[2] is 3, and 3+1 is 4. Then a[4] is 1, a[1] is 4, and a[4] is 1.",
-    hi: "Ek ek step likho: 3, phir 4, phir 1, phir 4, phir 1." },
+    tip: "Write each step down: 3, then 4, then 1, then 4, then 1." },
   { tag: "Q8", q: "What is d after this code?", code: "d = {'k1': 1, 'k2': 4}\nd['k1'] = 2",
     opts: ["{'k1': 2, 'k2': 4}", "{'k1': 1, 'k2': 4}", "TypeError", "{'k1': 2}"], ans: 0,
     why: "A dictionary is mutable, so the value of key k1 changes from 1 to 2.",
-    hi: "Dictionary khula dabba hai, value badal sakte ho." },
+    tip: "A dictionary is an open box. Its values can be changed." },
   { tag: "Q8", q: "What happens here?", code: "tup = (1, 2, 3, 4)\ntup[0] = 5",
     opts: ["TypeError: 'tuple' object does not support item assignment", "tup becomes (5, 2, 3, 4)", "tup becomes (5, 1, 2, 3, 4)", "IndexError: tuple index out of range"], ans: 0,
     why: "A tuple is immutable, so you cannot assign a new value to an index.",
-    hi: "Sealed dabbe mein haath nahi daal sakte. Naya dabba banana padega." },
+    tip: "You cannot reach into a sealed box. Make a new one instead." },
   { tag: "Q9", q: "What is c?", code: "a = (1, 2, 3)\nb = (4, 5, 6)\nc = a + b",
     opts: ["(1, 2, 3, 4, 5, 6)", "(5, 7, 9)", "((1, 2, 3), (4, 5, 6))", "TypeError"], ans: 0,
     why: "With two tuples, + is the concatenation operator. It joins them into a new tuple. It does not add the numbers.",
-    hi: "+ yahan jodta hai, jaise do train ke dibbe jud jaate hain." },
+    tip: "+ joins here, like two trains being coupled together." },
   { tag: "Q10", q: "What does a * b give when both are tuples?", code: "a = (1, 2, 3)\nb = (4, 5, 6)\nc = a * b",
     opts: ["TypeError: can't multiply sequence by non-int of type 'tuple'", "(4, 10, 18)", "(1, 2, 3, 4, 5, 6)", "(1, 2, 3, 1, 2, 3)"], ans: 0,
     why: "A tuple can be multiplied only by an integer (to repeat it). Tuple times tuple is an error.",
-    hi: "Tuple ko sirf number se multiply kar sakte ho, doosre tuple se nahi." },
+    tip: "A tuple can be multiplied only by a number, never by another tuple." },
   { tag: "Q11", q: "What happens here?", code: "a = (1, 2)\nb = 5\nc = a + b",
     opts: ["TypeError: can only concatenate tuple (not \"int\") to tuple", "(1, 2, 5)", "(6, 7)", "8"], ans: 0,
     why: "+ can join a tuple only with another tuple. To add 5, write a + (5,).",
-    hi: "Tuple sirf tuple se judta hai. 5 ko pehle (5,) banao." },
+    tip: "A tuple joins only with a tuple. Turn 5 into (5,) first." },
   { tag: "Q12", q: "Is a string the same as a tuple of characters?", plain: true,
     opts: ["No, they behave differently in some ways", "Yes, they are exactly the same", "Yes, but only for short strings", "No, because strings are mutable"], ans: 0,
     why: "Both are immutable and both support + and *. But the in operator works differently, and functions like split() and title() exist only for strings.",
-    hi: "Dikhne mein milte hain, par kaam alag hai. Judwa nahi, cousins hain." },
+    tip: "They look alike but behave differently. Think cousins, not twins." },
   { tag: "Q12", q: "What does this print?", code: "my_tuple = ('H', 'e', 'l', 'l', 'o')\nprint(\"el\" in my_tuple)",
     opts: ["False", "True", "TypeError", "el"], ans: 0,
     why: "In a tuple, in looks for one whole element. No element is \"el\". In the string \"Hello\" the same check gives True, because strings match substrings.",
-    hi: "Tuple poora element dhoondta hai, string tukda bhi dhoond leti hai." },
+    tip: "A tuple looks for a whole element. A string can find a part too." },
   { tag: "Q12", q: "Which one works on the string \"Hello\" but NOT on the tuple ('H','e','l','l','o')?",
     opts: [".split()", "len()", "[0]", "in"], ans: 0,
     why: "split(), capitalize(), title() and strip() are string functions only. len(), indexing and in work on both.",
-    hi: "split() sirf string ka dost hai." }
+    tip: "split() belongs to strings only." }
 ];
 
 var QS2 = [
@@ -220,244 +235,244 @@ var QS2 = [
     code: "tup = (1, 'python', (2, 3), ('a', 'b'))",
     opts: ["Yes, a tuple can store elements of all data types", "No, all elements must be the same type", "No, a tuple cannot hold another tuple", "Only if all of them are numbers"], ans: 0,
     why: "A tuple can store any data type, including other tuples. A tuple inside a tuple is a nested tuple.",
-    hi: "Ek bade dabbe ke andar chhote dabbe bhi rakh sakte ho." },
+    tip: "A big box can hold smaller boxes inside it." },
   { tag: "MCQ 1", q: "Which statement will create a tuple?",
     opts: ["tp1 = (\"a\", \"b\")", "tp1[2] = (\"a\", \"b\")", "tp1 = (3) * 3", "None of these"], ans: 0,
     why: "A tuple is made by putting items in round brackets, separated by commas. (3) * 3 is just 3 times 3, which is the number 9.",
-    hi: "(3) mein comma nahi hai, toh woh sirf number 3 hai." },
+    tip: "(3) has no comma, so it is just the number 3." },
   { tag: "MCQ 2", q: "Choose the correct statement.", plain: true,
     opts: ["Tuples are immutable while lists are mutable", "Both tuples and lists are immutable", "Both tuples and lists are mutable", "Tuples are mutable while lists are immutable"], ans: 0,
     why: "A tuple cannot be modified. A list can be modified.",
-    hi: "Tuple sealed dabba, list khula dabba." },
+    tip: "A tuple is a sealed box, a list is an open box." },
   { tag: "MCQ 3", q: "Choose the correct statement.", plain: true,
     opts: ["A tuple can contain elements of different types", "A tuple can contain only integers", "A tuple can contain only strings", "A tuple can contain either strings or integers, but not both"], ans: 0,
     why: "A tuple can have any number of items and they can be of different types: integer, float, list, string and so on.",
-    hi: "Tiffin mein roti, sabzi, achaar sab ek saath." },
+    tip: "One lunch box can hold many kinds of food." },
   { tag: "MCQ 4", q: "Which one is a correctly declared tuple?",
     opts: ["a = (\"Hina\", \"Mina\", \"Tina\", \"Nina\")", "a = \"Hina\", \"Mina\", \"Tina\", \"Nina\")", "a = [\"Hina\", \"Mina\", \"Tina\", \"Nina\"]", "a = ([\"Hina\", \"Mina\", \"Tina\", \"Nina\"])"], ans: 0,
     why: "Round brackets with commas make a tuple. One option has a bracket missing, one is a list, and the last is a list inside extra brackets, which is still a list.",
-    hi: "Bina comma ke extra bracket ka koi asar nahi hota." },
+    tip: "Extra brackets without a comma change nothing." },
   { tag: "MCQ 5", q: "Which of these creates a single element tuple?",
     opts: ["(1,)", "(1)", "([1])", "\"1\""], ans: 0,
     why: "A comma after the element is needed. Without it, Python treats (1) as the integer 1.",
-    hi: "Ek element ho toh bhi comma lagana zaroori hai." },
+    tip: "Even with one element, the comma is a must." },
   { tag: "MCQ 5", q: "What does tuple([1]) give?", code: "t = tuple([1])\nprint(t)",
     opts: ["(1,)", "[1]", "1", "TypeError"], ans: 0,
     why: "tuple() takes any sequence. The list [1] becomes a tuple with the single element 1. So this is the second way to make a single element tuple.",
-    hi: "tuple() list ko tuple mein badal deta hai." },
+    tip: "tuple() converts a list into a tuple." },
   { tag: "MCQ 6", q: "What will be the output?", code: "tp1 = (2, 4, 3)\ntp3 = tp1 * 2\nprint(tp3)",
     opts: ["(2, 4, 3, 2, 4, 3)", "(4, 8, 6)", "(2, 2, 4, 4, 3, 3)", "Error"], ans: 0,
     why: "The * operator repeats the tuple that many times and makes a new tuple. It does not multiply the numbers inside.",
-    hi: "* yahan photocopy karta hai, guna nahi." },
+    tip: "* makes copies here. It does not do multiplication." },
   { tag: "MCQ 7", q: "What will be the output?", code: "tp1 = (15, 11, 17, 16, 12)\ntp1.pop(12)\nprint(tp1)",
     opts: ["Error", "(15, 11, 16, 12)", "(15, 11, 17, 16)", "(15, 11, 17, 16, 12)"], ans: 0,
     why: "Tuples are immutable, so they do not support pop(). pop() works on lists.",
-    hi: "Sealed dabbe se kuch nikaal nahi sakte." },
+    tip: "Nothing can be taken out of a sealed box." },
   { tag: "MCQ 8", q: "Which option will NOT result in an error?", code: "tp = (5, 2, 7, 0, 3)",
     opts: ["tp1 = tp + tp", "tp[1] = 2", "tp.append(2)", "tp.sum()"], ans: 0,
     why: "+ joins two tuples into a new tuple. Item assignment fails because tuples are immutable. A tuple has no append or sum method.",
-    hi: "Naya tuple banana allowed hai, purane ko badalna nahi." },
+    tip: "Making a new tuple is allowed. Changing the old one is not." },
   { tag: "MCQ 9", q: "What will be the output?", code: "tp = ()\ntp1 = tp * 2\nprint(len(tp1))",
     opts: ["0", "2", "1", "Error"], ans: 0,
     why: "An empty tuple repeated any number of times is still an empty tuple. Its length is 0.",
-    hi: "Khaali dabbe ki do copy bhi khaali hi rahegi." },
+    tip: "Two copies of an empty box are still empty." },
   { tag: "MCQ 10", q: "What will be the output?", code: "tp = (5)\ntp1 = tp * 2\nprint(len(tp1))",
     opts: ["Error", "0", "2", "1"], ans: 0,
     why: "No comma, so tp is the integer 5. tp1 becomes 10, and len() fails on a number: object of type 'int' has no len().",
-    hi: "Comma nahi toh tuple nahi. Yeh sirf number 5 hai." },
+    tip: "No comma, no tuple. This is only the number 5." },
   { tag: "MCQ 11", q: "What will be the output?", code: "tp = (5,)\ntp1 = tp * 2\nprint(len(tp1))",
     opts: ["2", "0", "1", "Error"], ans: 0,
     why: "With the comma, tp is a tuple. * repeats it, so tp1 is (5, 5) and its length is 2.",
-    hi: "Ek chhote comma se poora jawab badal gaya." },
+    tip: "One small comma changed the whole answer." },
   { tag: "MCQ 12", q: "Which two statements give the same output?", cells: [5, 3, 1, 9, 0],
     code: "tp = (5, 3, 1, 9, 0)\n(i)   print(tp[:-1])\n(ii)  print(tp[0:5])\n(iii) print(tp[0:4])\n(iv)  print(tp[-4:])",
     opts: ["(i) and (iii)", "(i) and (ii)", "(ii) and (iv)", "(i) and (iv)"], ans: 0, plain: true,
     why: "Both (i) and (iii) give (5, 3, 1, 9). Index -1 is the same place as index 4 here, and the stop index is not included.",
-    hi: "Slice mein stop wala index kabhi shamil nahi hota." },
+    tip: "In a slice, the stop index is never included." },
   { tag: "MCQ 13", q: "What is the output?", cells: [10, 20, 30, 40, 50, 50, 70],
     code: "t = (10, 20, 30, 40, 50, 50, 70)\nprint(t[5:-1])",
     opts: ["(50,)", "()", "(50, 70)", "(50, 50, 70)"], ans: 0,
     why: "Length is 7, so t[5:-1] is the same as t[5:6]. That is only the element at index 5, which is 50.",
-    hi: "-1 ko pehle seedhe index mein badlo: 7 - 1 = 6." },
+    tip: "Change -1 to a normal index first: 7 - 1 = 6." },
   { tag: "MCQ 14", q: "What is the output?", cells: [10, 20, 30, 40, 50, 60, 70],
     code: "t = (10, 20, 30, 40, 50, 60, 70)\nprint(t[5:-1])",
     opts: ["(60,)", "()", "(60, 70)", "(10, 20, 30, 40, 50)"], ans: 0,
     why: "t[5:-1] is t[5:6], so only the element at index 5, which is 60. Note: the options printed in the book have a misprint, the right answer (60,) is not among them.",
-    hi: "Book mein galti ho sakti hai, apna step khud check karo." },
+    tip: "Books can have mistakes. Check each step yourself." },
   { tag: "MCQ 15", q: "Which function cannot be used with nested tuples?",
     opts: ["sum()", "index()", "count()", "max()"], ans: 0,
     why: "sum() needs numeric elements. A nested tuple has at least one tuple as an element, so sum() raises a TypeError.",
-    hi: "Number aur dabbe ko jod nahi sakte." }
+    tip: "A number and a box cannot be added together." }
 ];
 var QS3 = [
   { tag: "Blank 4", q: "The * operator used with a tuple and an integer gives a ______ tuple.", plain: true,
     opts: ["replicated", "concatenated", "nested", "sorted"], ans: 0,
     why: "* repeats (replicates) the tuple. (1, 2) * 2 gives (1, 2, 1, 2). The + operator is the one that gives a concatenated tuple.",
-    hi: "* photocopy karta hai, + jodta hai." },
+    tip: "* makes copies, + joins." },
   { tag: "Blank 5", q: "To create a single element tuple storing 5, you write:",
     opts: ["t = (5,)", "t = (5)", "t = [5]", "t = {5}"], ans: 0,
     why: "The comma makes it a tuple. (5) is just the number 5.",
-    hi: "Ek element, phir bhi comma zaroori." },
+    tip: "One element still needs the comma." },
   { tag: "Blank 9", q: "sorted() sorts the elements of a tuple and returns a ______.", plain: true,
     opts: ["list", "tuple", "string", "dictionary"], ans: 0,
     why: "sorted((3, 1, 2)) gives [1, 2, 3]. The answer comes back as a list, not a tuple. The original tuple stays the same.",
-    hi: "Tuple ko chhed nahi sakte, isliye sorted() nayi list bana kar deta hai." },
+    tip: "A tuple cannot be touched, so sorted() hands back a new list." },
   { tag: "True/False 2", q: "True or False: The elements in a tuple can be deleted.", plain: true,
     opts: ["False", "True"], ans: 0,
     why: "Tuples are immutable. You cannot delete a single element. del t[0] gives a TypeError.",
-    hi: "Sealed dabbe se ek cheez nikaal nahi sakte." },
+    tip: "You cannot take one item out of a sealed box." },
   { tag: "True/False 4", q: "True or False: A tuple cannot store other tuples in it.", plain: true,
     opts: ["False", "True"], ans: 0,
     why: "A tuple can store other tuples. For example (1, (2, 3)).",
-    hi: "Dabbe ke andar dabba rakh sakte ho." },
+    tip: "A box can be kept inside another box." },
   { tag: "True/False 5", q: "True or False: A tuple storing other tuples in it is called a nested tuple.", plain: true,
     opts: ["True", "False"], ans: 0,
     why: "Yes. (1, (2, 3)) is a nested tuple.",
-    hi: "Nested matlab ek ke andar ek." },
+    tip: "Nested means one inside another." },
   { tag: "True/False 6", q: "True or False: A tuple that sits inside another tuple counts as a single element.", plain: true,
     code: "t = (1, (2, 3))\nprint(len(t))",
     opts: ["True", "False"], ans: 0,
     why: "The inner tuple (2, 3) is one element of t. So len(t) is 2, not 3.",
-    hi: "Andar wala poora dabba ek hi cheez gina jaata hai." },
+    tip: "The whole inner box counts as one item." },
   { tag: "True/False 7", q: "True or False: A tuple cannot have negative indexing.", plain: true,
     opts: ["False", "True"], ans: 0,
     why: "Negative indexing works. t[-1] is the last element, t[-2] is the second last.",
-    hi: "-1 matlab peeche se pehla." },
+    tip: "-1 means the first from the back." },
   { tag: "True/False 8", q: "True or False: With tuple(), the argument passed must be of sequence type.", plain: true,
     opts: ["True", "False"], ans: 0,
     why: "tuple() needs a sequence like a list, string or tuple. tuple(5) gives a TypeError because 5 is not a sequence.",
-    hi: "tuple() ko poori line chahiye, akela number nahi." },
+    tip: "tuple() needs a whole sequence, not a single number." },
   { tag: "True/False 9", q: "True or False: All tuple functions work identically with nested tuples.", plain: true,
     opts: ["False", "True"], ans: 0,
     why: "Some functions fail on nested tuples. For example sum() cannot add a number and a tuple.",
-    hi: "Nested tuple par har function nahi chalta." },
+    tip: "Not every function works on a nested tuple." },
   { tag: "True/False 10", q: "True or False: max() and min() work with all types of nested tuples.", plain: true,
     opts: ["False", "True"], ans: 0,
     why: "max() and min() need elements that can be compared with each other. A number and a tuple cannot be compared.",
-    hi: "Aam aur santra ki tulna nahi hoti." },
+    tip: "You cannot compare an apple with an orange." },
   { tag: "Type A Q2", q: "What does a * 3 give?", code: "a = (1, 2, 3)\nprint(a * 3)",
     opts: ["(1, 2, 3, 1, 2, 3, 1, 2, 3)", "((1, 2, 3), (1, 2, 3), (1, 2, 3))", "(3, 6, 9)", "TypeError"], ans: 0,
     why: "a * 3 repeats the elements three times in one flat tuple.",
-    hi: "Teen baar photocopy, ek hi line mein." },
+    tip: "Three copies, all in one flat line." },
   { tag: "Type A Q2", q: "What does (a, a, a) give?", code: "a = (1, 2, 3)\nprint((a, a, a))",
     opts: ["((1, 2, 3), (1, 2, 3), (1, 2, 3))", "(1, 2, 3, 1, 2, 3, 1, 2, 3)", "(3, 6, 9)", "(a, a, a)"], ans: 0,
     why: "(a, a, a) makes a nested tuple with three elements, and each element is the tuple a. This is different from a * 3.",
-    hi: "Yahan teen dabbe ek bade dabbe mein rakhe gaye hain." },
+    tip: "Here three boxes are placed inside one big box." },
   { tag: "Type A Q2", q: "Is a * 3 equivalent to a + a + a?", plain: true, code: "a = (1, 2, 3)",
     opts: ["Yes, both give (1, 2, 3, 1, 2, 3, 1, 2, 3)", "No, a + a + a gives (3, 6, 9)", "No, a + a + a gives a nested tuple", "No, a + a + a gives an error"], ans: 0,
     why: "Joining a three times and repeating a three times give the same flat tuple.",
-    hi: "Teen baar jodo ya teen se guna karo, baat ek hi hai." },
+    tip: "Join it three times or multiply by three. The result is the same." },
   { tag: "Type A Q2", q: "What does a[1:1] give?", cells: [1, 2, 3], code: "a = (1, 2, 3)\nprint(a[1:1])",
     opts: ["()", "(2,)", "(1,)", "IndexError"], ans: 0,
     why: "Start and stop are the same, so the range is empty. You get an empty tuple.",
-    hi: "1 se 1 tak mein kuch aata hi nahi." },
+    tip: "From 1 up to 1 picks nothing." },
   { tag: "Type A Q2", q: "What does a[1:2] give?", cells: [1, 2, 3], code: "a = (1, 2, 3)\nprint(a[1:2])",
     opts: ["(2,)", "()", "(2, 3)", "2"], ans: 0,
     why: "It takes index 1 only, because stop index 2 is not included. The answer is a tuple with one element, so it prints with a comma.",
-    hi: "Slice hamesha tuple deta hai, akela number nahi." },
+    tip: "A slice always gives a tuple, never a lone number." },
   { tag: "Type A Q3", q: "Does the slice operator always produce a new tuple?", plain: true,
     opts: ["No. If the slice gives the whole tuple, like a[:], the same tuple is returned", "Yes, every slice is a brand new tuple", "No, slicing changes the original tuple", "Yes, and the original is deleted"], ans: 0,
     why: "When the slice covers the full tuple, Python does not make a copy. It returns the original tuple.",
-    hi: "Poora dabba maanga toh wahi dabba wapas mil jaata hai." },
+    tip: "Ask for the whole box and you get the same box back." },
   { tag: "Type A Q4", q: "What does this print?", code: "t = (\"a\")\nprint(type(t))",
     opts: ["<class 'str'>", "<class 'tuple'>", "<class 'list'>", "SyntaxError"], ans: 0,
     why: "No comma, so Python treats (\"a\") as the string \"a\". For a tuple you must write (\"a\",).",
-    hi: "Comma nahi toh tuple nahi." },
+    tip: "No comma, no tuple." },
   { tag: "Type A Q5", q: "Are T1 and T2 the same?", plain: true, code: "T1 = 3, 4, 5\nT2 = (3, 4, 5)",
     opts: ["Yes, both are the tuple (3, 4, 5)", "No, T1 is an integer", "No, T1 is a list", "No, T1 gives a SyntaxError"], ans: 0,
     why: "Brackets are optional when a tuple has many values. Both lines make the same tuple.",
-    hi: "Bracket lagao ya na lagao, comma se tuple ban jaata hai." },
+    tip: "With or without brackets, commas make the tuple." },
   { tag: "Type A Q5", q: "Are T3 and T4 the same?", plain: true, code: "T3 = (3, 4, 5)\nT4 = ((3, 4, 5))",
     opts: ["Yes, extra brackets do not make a nested tuple", "No, T4 is a nested tuple", "No, T4 is a list", "No, T4 gives an error"], ans: 0,
     why: "((3, 4, 5)) is just (3, 4, 5). For a nested tuple you need a comma: ((3, 4, 5),).",
-    hi: "Extra bracket ka koi asar nahi, comma ka hota hai." },
+    tip: "Extra brackets do nothing. The comma does." },
   { tag: "Type A Q6", q: "What does this print?", code: "tuple = ('t', 'p', 'l')\nprint(\"tuple\")",
     opts: ["tuple", "('t', 'p', 'l')", "('t', 'u', 'p', 'l', 'e')", "TypeError"], ans: 0,
     why: "\"tuple\" in quotes is a string. A string is printed as it is.",
-    hi: "Quotes ke andar jo hai woh sirf text hai." },
+    tip: "Whatever is inside quotes is only text." },
   { tag: "Type A Q6", q: "What does this print?", code: "tuple = ('t', 'p', 'l')\nprint(tuple(\"tuple\"))",
     opts: ["TypeError: 'tuple' object is not callable", "('t', 'u', 'p', 'l', 'e')", "('t', 'p', 'l')", "tuple"], ans: 0,
     why: "The name tuple now points to our own variable. So it can no longer be used as the tuple() function.",
-    hi: "Variable ka naam tuple rakhoge toh asli tuple() kho jaayega. Aisa naam mat rakho." },
+    tip: "Name a variable tuple and you lose the real tuple(). Never use such names." },
   { tag: "Type A Q7", q: "Which line creates an empty tuple?",
     opts: ["t = tuple()", "t = (,)", "t = [ ]", "t = { }"], ans: 0,
     why: "Two ways to make an empty tuple: t = () and t = tuple(). [ ] is an empty list and { } is an empty dictionary.",
-    hi: "Khaali dabba: () ya tuple()." }
+    tip: "Empty box: () or tuple()." }
 ];
 
 var QS4 = [
   { tag: "Type A Q9", q: "What does this print?", code: "t = (1, 2, 3)\nt_append = t + (4,)\nprint(t)",
     opts: ["(1, 2, 3)", "(1, 2, 3, 4)", "(4, 1, 2, 3)", "TypeError"], ans: 0,
     why: "The + operator makes a new tuple. The original t is not changed. The new tuple (1, 2, 3, 4) is in t_append.",
-    hi: "Purana dabba waisa hi rehta hai, naya dabba alag banta hai." },
+    tip: "The old box stays as it was. A new box is made separately." },
   { tag: "Type A Q10", q: "When would you prefer a tuple over a list?", plain: true,
     opts: ["When the data should not change by accident", "When you need to append items often", "When you need to delete items often", "When you need to sort the data in place"], ans: 0,
     why: "Tuples are immutable, so the data stays safe. They are also faster to access than lists.",
-    hi: "Jo cheez badalni nahi, jaise hafte ke din, usse tuple mein rakho." },
+    tip: "Keep fixed data, like the days of the week, in a tuple." },
   { tag: "Type A Q10", q: "Which one can be used as a key in a dictionary?", plain: true,
     opts: ["A tuple like (1, 2)", "A list like [1, 2]", "Both of them", "Neither of them"], ans: 0,
     why: "Tuples can be dictionary keys and set elements because they cannot change. Lists cannot.",
-    hi: "Key woh hi ban sakta hai jo badle nahi." },
+    tip: "Only something that never changes can be a key." },
   { tag: "Type A Q11", q: "What is the difference between (30) and (30,)?", plain: true,
     opts: ["(30) is the integer 30, (30,) is a single element tuple", "Both are tuples", "Both are integers", "(30) is a tuple, (30,) is an error"], ans: 0,
     why: "(30) is treated as an integer expression. The comma in (30,) makes it a tuple.",
-    hi: "Farak sirf ek comma ka hai." },
+    tip: "The only difference is one comma." },
   { tag: "Type A Q12", q: "What happens here?", code: "print(sum((\"a\", \"b\")))",
     opts: ["TypeError", "ab", "0", "('a', 'b')"], ans: 0,
     why: "sum() works only with numbers. It cannot add an integer and a string.",
-    hi: "sum() ko sirf numbers chahiye." },
+    tip: "sum() needs numbers only." },
   { tag: "Type A Q12", q: "What happens here?", code: "print(sum((1, 2, (3, 4))))",
     opts: ["TypeError", "10", "3", "(4, 6)"], ans: 0,
     why: "The tuple is nested. sum() cannot add the number 3 and the tuple (3, 4).",
-    hi: "Number aur dabbe ko jod nahi sakte." },
+    tip: "A number and a box cannot be added together." },
   { tag: "Type A Q13", q: "Do min() and max() always work for tuples?", plain: true,
     opts: ["No, the elements must be of the same comparable type", "Yes, always", "No, they never work on tuples", "Yes, but only on empty tuples"], ans: 0,
     why: "max((1, 5, 3)) works. max((1, \"a\")) gives a TypeError because a number and a string cannot be compared.",
-    hi: "Tulna ek jaisi cheezon mein hi hoti hai." },
+    tip: "Comparison works only between things of the same kind." },
   { tag: "Type A Q14", q: "What does this print?", code: "tuple = (1, 3, 5, 7, 9)\nprint(4 in tuple)",
     opts: ["False", "True", "ValueError", "-1"], ans: 0,
     why: "in only checks if the element is present. 4 is not in the tuple, so it gives False. It never gives an error.",
-    hi: "in sirf haan ya na batata hai." },
+    tip: "in only answers yes or no." },
   { tag: "Type A Q14", q: "What does this print?", cells: [1, 3, 5, 7, 9], code: "tuple = (1, 3, 5, 7, 9)\nprint(tuple.index(3))",
     opts: ["1", "3", "2", "True"], ans: 0,
     why: "index() gives the position of the first occurrence. The value 3 sits at index 1.",
-    hi: "index() pata batata hai, yaani kaunse number ke dabbe mein hai." },
+    tip: "index() gives the address: which box number the value sits in." },
   { tag: "Type A Q14", q: "What happens here?", code: "tuple = (1, 3, 5, 7, 9)\nprint(tuple.index(2))",
     opts: ["ValueError: tuple.index(x): x not in tuple", "False", "-1", "None"], ans: 0,
     why: "index() raises an error when the element is not found. This is the main difference from in, which gives False.",
-    hi: "Cheez na mile toh in bolta hai False, index() error deta hai." },
+    tip: "If the item is missing, in says False but index() gives an error." },
   { tag: "Type A Q15", q: "How are in and index() different?", plain: true,
     opts: ["in gives True or False, index() gives the position", "in gives the position, index() gives True or False", "Both give the position", "Both give True or False"], ans: 0,
     why: "Both search for a value in a tuple. in tells whether it exists. index() tells where it is.",
-    hi: "in: hai ya nahi. index(): kahan hai." },
+    tip: "in asks \"is it there?\". index() asks \"where is it?\"." },
   { tag: "Type B Q1(a)", q: "What is the output?", code: "plane = (\"Passengers\", \"Luggage\")\nplane[1] = \"Snakes\"",
     opts: ["TypeError: 'tuple' object does not support item assignment", "(\"Passengers\", \"Snakes\")", "(\"Snakes\", \"Luggage\")", "IndexError"], ans: 0,
     why: "Tuples are immutable, so item assignment is not supported.",
-    hi: "Sealed dabbe ka saman badal nahi sakte." },
+    tip: "The contents of a sealed box cannot be changed." },
   { tag: "Type B Q1(b)", q: "What are a, b and c?", code: "(a, b, c) = (1, 2, 3)",
     opts: ["a = 1, b = 2, c = 3", "a = (1, 2, 3), b and c are empty", "a = 3, b = 2, c = 1", "ValueError"], ans: 0,
     why: "This is tuple unpacking. Values on the right are given to the variables on the left by position.",
-    hi: "Jaise teen bachchon ko line se ek ek toffee baant di." },
+    tip: "Like giving one toffee each to three children standing in a line." },
   { tag: "Type B Q1(c)", q: "What happens here?", code: "(a, b, c, d) = (1, 2, 3)",
     opts: ["ValueError: not enough values to unpack (expected 4, got 3)", "a = 1, b = 2, c = 3, d = None", "a = 1, b = 2, c = 3, d = 0", "TypeError"], ans: 0,
     why: "Unpacking needs the same number of variables and values. Here there are 4 variables but only 3 values.",
-    hi: "Chaar bachche aur teen toffee. Python error de deta hai." },
+    tip: "Four children and three toffees. Python gives an error." },
   { tag: "Type B Q1(d)", q: "What happens here?", code: "a, b, c, d = (1, 2, 3)",
     opts: ["ValueError, same as with brackets on the left", "It works because there are no brackets on the left", "SyntaxError", "a becomes (1, 2, 3)"], ans: 0,
     why: "Brackets on the left side are optional. The count still does not match, so it is the same ValueError.",
-    hi: "Bracket hatane se ginti nahi badalti." },
+    tip: "Removing the brackets does not change the count." },
   { tag: "Type B Q1(e)", q: "What are b and q?", code: "t1 = (1, 2.0, 3, 4.0, 5)\na, b, c, d, e = (p, q, r, s, t) = t1",
     opts: ["Both are 2.0 (float)", "b is 2.0 and q is 2", "Both are 2 (int)", "ValueError"], ans: 0,
     why: "t1 is unpacked into both variable lists. b and q both take the second value, 2.0, and its type stays float.",
-    hi: "Dono line ko same toffee mili, same number par." },
+    tip: "Both lines got the same toffee at the same position." },
   { tag: "Type B Q1", q: "What does this print?", code: "t = ('a',)\nprint(type(t))",
     opts: ["<class 'tuple'>", "<class 'str'>", "<class 'list'>", "<class 'int'>"], ans: 0,
     why: "The comma makes it a single element tuple.",
-    hi: "Comma hai toh tuple hai." },
+    tip: "If the comma is there, it is a tuple." },
   { tag: "Type B Q1", q: "What does this print?", code: "t = (4)\nprint(type(t))",
     opts: ["<class 'int'>", "<class 'tuple'>", "<class 'str'>", "<class 'float'>"], ans: 0,
     why: "No comma, so it is an integer, not a tuple.",
-    hi: "Comma nahi toh sirf number." }
+    tip: "No comma means it is only a number." }
 ];
 
 var PERC = [88, 85, 80, 88, 83, 86];
@@ -468,87 +483,87 @@ var QS5 = [
   { tag: "Type B Q1(k)", q: "What does this print?", code: "tuple = ('a', 'b', 'c', 'd', 'e')\ntuple = ('A',) + tuple[1:]\nprint(tuple)",
     opts: ["('A', 'b', 'c', 'd', 'e')", "('A', 'a', 'b', 'c', 'd', 'e')", "('a', 'b', 'c', 'd', 'e')", "TypeError"], ans: 0,
     why: "tuple[1:] is ('b', 'c', 'd', 'e'). The + joins ('A',) in front of it and makes a new tuple.",
-    hi: "Pehla dabba badalna ho toh naya tuple banao: naya pehla + baaki purane." },
+    tip: "To change the first box, build a new tuple: the new first element + the rest." },
   { tag: "Type B Q1(l)", q: "What does print(t4) show?", code: "t2 = (4, 5, 6)\nt3 = (6, 7)\nt4 = t3 + t2\nprint(t4)",
     opts: ["(6, 7, 4, 5, 6)", "(4, 5, 6, 6, 7)", "(4, 5, 6, 7)", "(10, 12, 6)"], ans: 0,
     why: "Tuples are joined in the order they are written. t3 comes first, then t2.",
-    hi: "Jo pehle likha, woh pehle judega." },
+    tip: "Whatever is written first is joined first." },
   { tag: "Type B Q1(l)", q: "What does print(t5) show?", code: "t2 = (4, 5, 6)\nt3 = (6, 7)\nt5 = t2 + t3\nprint(t5)",
     opts: ["(4, 5, 6, 6, 7)", "(6, 7, 4, 5, 6)", "(4, 5, 6, 7)", "(10, 12, 6)"], ans: 0,
     why: "t2 comes first here. The repeated 6 stays, because a tuple can hold duplicate values.",
-    hi: "Tuple duplicate nahi hatata." },
+    tip: "A tuple does not remove duplicates." },
   { tag: "Type B Q1(m)", q: "Are t4 and t5 the same?", plain: true, code: "t3 = (6, 7)\nt4 = t3 * 3\nt5 = t3 * (3)",
     opts: ["Yes, both are (6, 7, 6, 7, 6, 7)", "No, t5 gives a TypeError", "No, t5 is (18, 21)", "No, t5 is a nested tuple"], ans: 0,
     why: "(3) has no comma, so it is the integer 3. Both lines repeat t3 three times.",
-    hi: "(3) sirf number 3 hai." },
+    tip: "(3) is only the number 3." },
   { tag: "Type B Q1(n)", q: "What does this print?", code: "t1 = (3, 4)\nt2 = ('3', '4')\nprint(t1 + t2)",
     opts: ["(3, 4, '3', '4')", "(6, 8)", "('33', '44')", "TypeError"], ans: 0,
     why: "+ only joins the two tuples. It does not look at the types inside, so numbers and strings sit together.",
-    hi: "+ sirf dabbe jodta hai, andar ka saman nahi dekhta." },
+    tip: "+ only joins the boxes. It does not look at what is inside." },
   { tag: "Type B Q1(o)", q: "What is stored in a?", cells: PERC, code: PERC_CODE + "\na = perc[2:2]",
     opts: ["()", "(80,)", "(88, 85)", "(80, 88)"], ans: 0,
     why: "Start and stop are the same, so the slice is empty.",
-    hi: "2 se 2 tak mein kuch nahi aata." },
+    tip: "From 2 up to 2 picks nothing." },
   { tag: "Type B Q1(o)", q: "What is stored in b?", cells: PERC, code: PERC_CODE + "\nb = perc[2:]",
     opts: ["(80, 88, 83, 86)", "(88, 85)", "(85, 80, 88, 83, 86)", "(80, 88, 83)"], ans: 0,
     why: "Stop is not given, so it goes from index 2 to the last element.",
-    hi: "Stop khaali hai matlab end tak." },
+    tip: "A blank stop means go till the end." },
   { tag: "Type B Q1(o)", q: "What is stored in d?", cells: PERC, code: PERC_CODE + "\nd = perc[:-2]",
     opts: ["(88, 85, 80, 88)", "(83, 86)", "(88, 85)", "(88, 85, 80, 88, 83)"], ans: 0,
     why: "Length is 6, so perc[:-2] is perc[:4]. That is index 0 to 3.",
-    hi: "Aakhri do chhod kar baaki sab." },
+    tip: "Everything except the last two." },
   { tag: "Type B Q1(o)", q: "What is stored in e?", cells: PERC, code: PERC_CODE + "\ne = perc[-2:]",
     opts: ["(83, 86)", "(88, 85, 80, 88)", "(86,)", "(88, 83, 86)"], ans: 0,
     why: "perc[-2:] is perc[4:]. That is from index 4 to the end.",
-    hi: "Sirf aakhri do." },
+    tip: "Only the last two." },
   { tag: "Type B Q1(o)", q: "What is stored in f?", cells: PERC, code: PERC_CODE + "\nf = perc[2:-2]",
     opts: ["(80, 88)", "(80, 88, 83)", "(85, 80, 88)", "()"], ans: 0,
     why: "perc[2:-2] is perc[2:4]. That is index 2 and 3.",
-    hi: "Aage se do chhodo, peeche se do chhodo." },
+    tip: "Leave two from the front and two from the back." },
   { tag: "Type B Q1(o)", q: "What is stored in g?", cells: PERC, code: PERC_CODE + "\ng = perc[-2:2]",
     opts: ["()", "(83, 86)", "(80, 88)", "IndexError"], ans: 0,
     why: "perc[-2:2] is perc[4:2]. The start index is higher than the stop index, so the slice is empty. It is not an error.",
-    hi: "Ulti disha mein slice khaali milta hai, error nahi." },
+    tip: "A slice in the wrong direction is empty, not an error." },
   { tag: "Type B Q2", q: "What does T[1][0::2] give?", cells: T_CELLS, code: T_CODE,
     opts: ["['are', 'few']", "('are', 'few')", "['are', 'a']", "['a', 'words']"], ans: 0,
     why: "T[1] is the list [\"are\", \"a\", \"few\", \"words\"]. [0::2] takes every 2nd element starting from index 0. The answer is a list because T[1] is a list.",
-    hi: "::2 matlab ek chhod kar ek." },
+    tip: "::2 means take one, skip one." },
   { tag: "Type B Q2", q: "What does \"a\" in T[1][0] give?", cells: T_CELLS, code: T_CODE,
     opts: ["True", "False", "TypeError", "'a'"], ans: 0,
     why: "T[1][0] is the string \"are\". The letter \"a\" is present in \"are\".",
-    hi: "String ke andar tukda bhi dhoonda ja sakta hai." },
+    tip: "Inside a string, even a part can be searched." },
   { tag: "Type B Q2", q: "What does T[:1] + [1] give?", cells: T_CELLS, code: T_CODE,
     opts: ["TypeError: can only concatenate tuple (not \"list\") to tuple", "('These', 1)", "['These', 1]", "('These', [1])"], ans: 0,
     why: "T[:1] is a tuple and [1] is a list. A tuple and a list cannot be joined with +.",
-    hi: "Tuple sirf tuple se judta hai." },
+    tip: "A tuple joins only with a tuple." },
   { tag: "Type B Q2", q: "What does T[2::2] give?", cells: T_CELLS, code: T_CODE,
     opts: ["('that', 'will')", "('that', 'we')", "['that', 'will']", "('we', 'use')"], ans: 0,
     why: "It starts at index 2 and takes every 2nd element: index 2 and index 4.",
-    hi: "Index 2 se shuru, ek chhod kar ek." },
+    tip: "Start at index 2, then take one and skip one." },
   { tag: "Type B Q2", q: "What does T[2][2] in T[1] give?", cells: T_CELLS, code: T_CODE,
     opts: ["True", "False", "'a'", "IndexError"], ans: 0,
     why: "T[2] is \"that\", so T[2][2] is \"a\". And \"a\" is an element of the list T[1].",
-    hi: "Pehle left side solve karo, phir in check karo." },
+    tip: "Solve the left side first, then do the in check." },
   { tag: "Type B Q3(a)", q: "What error does this give?", code: "t = ('a', 'b', 'c', 'd', 'e')\nprint(t[5])",
     opts: ["IndexError: tuple index out of range", "TypeError", "It prints e", "It prints None"], ans: 0,
     why: "t has 5 elements, so the indexes are 0 to 4. Index 5 does not exist.",
-    hi: "Paanch dabbe hain toh aakhri index 4 hai." },
+    tip: "With five boxes, the last index is 4." },
   { tag: "Type B Q3(c)", q: "What happens here?", code: "t1 = (3)\nt2 = (4, 5, 6)\nt3 = t1 + t2\nprint(t3)",
     opts: ["TypeError: unsupported operand type(s) for +: 'int' and 'tuple'", "(3, 4, 5, 6)", "(7, 8, 9)", "18"], ans: 0,
     why: "t1 is an integer because there is no comma. + cannot add an int and a tuple.",
-    hi: "(3) number hai, tuple nahi." },
+    tip: "(3) is a number, not a tuple." },
   { tag: "Type B Q3(d)", q: "What happens here?", code: "t1 = (3,)\nt2 = (4, 5, 6)\nt3 = t1 + t2\nprint(t3)",
     opts: ["(3, 4, 5, 6)", "TypeError", "((3,), 4, 5, 6)", "(7, 8, 9)"], ans: 0,
     why: "With the comma, t1 is a single element tuple. It joins with t2 without any error.",
-    hi: "Ek comma lagaya aur error gayab." },
+    tip: "One comma added, and the error is gone." },
   { tag: "Type B Q3(e)", q: "What happens here?", code: "t2 = (4, 5, 6)\nt3 = (6, 7)\nprint(t3 - t2)",
     opts: ["TypeError: unsupported operand type(s) for -: 'tuple' and 'tuple'", "(7,)", "(2, 2)", "(4, 5)"], ans: 0,
     why: "Subtraction is not defined for tuples. You cannot remove items this way.",
-    hi: "Tuple mein + aur * chalta hai, - nahi." },
+    tip: "+ and * work on tuples. - does not." },
   { tag: "Type B Q3(f)", q: "Which line gives an error?", code: "t3 = (6, 7)",
     opts: ["t6 = t3 * (3,)", "t4 = t3 * 3", "t5 = t3 * (3)", "None of them"], ans: 0,
     why: "t3 * 3 and t3 * (3) both repeat t3 three times. But (3,) is a tuple, and a tuple cannot be multiplied by a tuple.",
-    hi: "(3) number hai, (3,) tuple hai." }
+    tip: "(3) is a number, (3,) is a tuple." }
 ];
 
 var NTPL = "ntpl = (\"Hello\", \"Nita\", \"How's\", \"life?\")";
@@ -556,75 +571,75 @@ var QS6 = [
   { tag: "Type B Q3(g)", q: "What happens here?", code: "odd = 1, 3, 5\nprint(odd + [2, 4, 6])[4]",
     opts: ["TypeError: can only concatenate tuple (not \"list\") to tuple", "It prints 4", "It prints 5", "IndexError"], ans: 0,
     why: "odd is a tuple and [2, 4, 6] is a list. They cannot be joined with +.",
-    hi: "Tuple aur list ko + se nahi jod sakte." },
+    tip: "A tuple and a list cannot be joined with +." },
   { tag: "Type B Q3(h)", q: "What happens here?", code: "t = ('a', 'b', 'c', 'd', 'e')\n1, 2, 3, 4, 5, = t",
     opts: ["SyntaxError: cannot assign to literal", "It works, nothing is printed", "ValueError", "TypeError"], ans: 0,
     why: "For unpacking, the left side must be variables. 1, 2, 3 are fixed values (literals), so nothing can be stored in them.",
-    hi: "1 ek number hai, uske andar kuch rakh nahi sakte." },
+    tip: "1 is a number. Nothing can be stored in it." },
   { tag: "Type B Q3(i)", q: "What happens here?", code: "t = ('a', 'b', 'c', 'd', 'e')\n1n, 2n, 3n, 4n, 5n = t",
     opts: ["SyntaxError: invalid decimal literal", "It works fine", "ValueError", "NameError"], ans: 0,
     why: "A variable name cannot start with a digit.",
-    hi: "Variable ka naam number se shuru nahi ho sakta." },
+    tip: "A variable name cannot begin with a digit." },
   { tag: "Type B Q3(j)", q: "What is the value of a after this?", code: "t = ('a', 'b', 'c', 'd', 'e')\nx, y, z, a, b = t",
     opts: ["'d'", "'a'", "'e'", "ValueError"], ans: 0,
     why: "No error. Each element goes to one variable by position: x = 'a', y = 'b', z = 'c', a = 'd', b = 'e'.",
-    hi: "Naam mat dekho, position dekho. a chauthe number par hai." },
+    tip: "Ignore the names and look at the position. a is fourth in line." },
   { tag: "Type B Q3(k)", q: "What happens here?", code: "t = ('a', 'b', 'c', 'd', 'e')\na, b, c, d, e, f = t",
     opts: ["ValueError: not enough values to unpack (expected 6, got 5)", "f becomes None", "f becomes 'e'", "IndexError"], ans: 0,
     why: "There are 6 variables on the left but only 5 elements in t. The counts must match.",
-    hi: "Chhe bachche, paanch toffee." },
+    tip: "Six children, five toffees." },
   { tag: "Type B Q4", q: "What is ntpl[0][0]?", code: NTPL,
     opts: ["'H'", "'Hello'", "'N'", "'e'"], ans: 0,
     why: "ntpl[0] is \"Hello\". Then [0] takes its first letter, which is H.",
-    hi: "Pehla bracket word chunta hai, doosra letter." },
+    tip: "The first bracket picks the word, the second picks the letter." },
   { tag: "Type B Q4", q: "What does the last line print?", code: NTPL + "\n(a, b, c, d) = ntpl\nprint(ntpl[0][0] + ntpl[1][1], ntpl[1])",
     opts: ["Hi Nita", "HN Nita", "Hello Nita", "He Nita"], ans: 0,
     why: "ntpl[0][0] is \"H\" and ntpl[1][1] is \"i\". They join to give \"Hi\". Then ntpl[1] is \"Nita\".",
-    hi: "Hello ka H aur Nita ka i mil kar Hi." },
+    tip: "H from Hello and i from Nita make Hi." },
   { tag: "Type B Q5", q: "Predict the output.", code: "tuple_a = 'a', 'b'\ntuple_b = ('a', 'b')\nprint(tuple_a == tuple_b)",
     opts: ["True", "False", "TypeError", "('a', 'b')"], ans: 0,
     why: "Brackets are optional when making a tuple. Both tuples have the same values, so == gives True.",
-    hi: "Bracket ho ya na ho, tuple wahi hai." },
+    tip: "With or without brackets, it is the same tuple." },
   { tag: "Type B Q6", q: "What does this print?", code: "tup1 = ('Mega') * 3\nprint(len(tup1))",
     opts: ["12", "3", "1", "Error"], ans: 0,
     why: "No comma, so tup1 is a string. \"Mega\" has 4 characters, repeated 3 times gives 12.",
-    hi: "Yeh tuple nahi, MegaMegaMega string hai." },
+    tip: "This is not a tuple. It is the string MegaMegaMega." },
   { tag: "Type B Q6", q: "How do you fix it so that len() gives 3?", code: "tup1 = ('Mega') * 3",
     opts: ["tup1 = ('Mega',) * 3", "tup1 = ('Mega' * 3)", "tup1 = ['Mega'] * 3", "tup1 = 'Mega', * 3"], ans: 0,
     why: "Add a comma to make a single element tuple. Then * 3 gives ('Mega', 'Mega', 'Mega').",
-    hi: "Bas ek comma lagao." },
+    tip: "Just add one comma." },
   { tag: "Type B Q7", q: "Predict the output.", code: "tuple1 = ('Python') * 3\nprint(type(tuple1))",
     opts: ["<class 'str'>", "<class 'tuple'>", "<class 'list'>", "<class 'int'>"], ans: 0,
     why: "tuple1 is a string, not a tuple, because there is no comma. The correct form is ('Python',) * 3.",
-    hi: "Variable ka naam tuple1 rakhne se woh tuple nahi ban jaata." },
+    tip: "Naming a variable tuple1 does not make it a tuple." },
   { tag: "Type B Q8", q: "What does len(x) give?", code: "x = (1, (2, (3, (4,))))\nprint(len(x))",
     opts: ["2", "4", "3", "1"], ans: 0,
     why: "x has two elements: the number 1 and the nested tuple (2, (3, (4,))).",
-    hi: "Sirf sabse bahar wale dabbe gino." },
+    tip: "Count only the outermost boxes." },
   { tag: "Type B Q8", q: "What does x[1][0] give?", code: "x = (1, (2, (3, (4,))))\nprint(x[1][0])",
     opts: ["2", "1", "(2, (3, (4,)))", "3"], ans: 0,
     why: "x[1] is (2, (3, (4,))). Its element at index 0 is 2.",
-    hi: "Ek ek bracket andar jao." },
+    tip: "Go in one bracket at a time." },
   { tag: "Type B Q8", q: "What does 2 in x give?", code: "x = (1, (2, (3, (4,))))\nprint(2 in x)",
     opts: ["False", "True", "TypeError", "1"], ans: 0,
     why: "in checks only the direct elements of x. They are 1 and a tuple. The 2 is hidden inside the inner tuple.",
-    hi: "in andar ke dabbe khol kar nahi dekhta." },
+    tip: "in does not open the inner boxes to look." },
   { tag: "Type B Q8", q: "What does len(y) give?", code: "y = (1, (2, (3,), 4), 5)\nprint(len(y))",
     opts: ["3", "5", "4", "2"], ans: 0,
     why: "y has three elements: 1, the tuple (2, (3,), 4), and 5.",
-    hi: "Bahar ke teen dabbe." },
+    tip: "Three boxes on the outside." },
   { tag: "Type B Q8", q: "What does len(y[1]) give?", code: "y = (1, (2, (3,), 4), 5)\nprint(len(y[1]))",
     opts: ["3", "2", "4", "1"], ans: 0,
     why: "y[1] is (2, (3,), 4). It has 3 elements: 2, (3,) and 4.",
-    hi: "Ab andar wale dabbe ko gino." },
+    tip: "Now count inside the inner box." },
   { tag: "Type B Q8", q: "What does y[2] + 50 give?", code: "y = (1, (2, (3,), 4), 5)\nprint(y[2] + 50)",
     opts: ["55", "TypeError", "54", "(5, 50)"], ans: 0,
     why: "y[2] is the number 5. So 5 + 50 is 55.",
-    hi: "y[2] ek seedha number hai." },
+    tip: "y[2] is a plain number." },
   { tag: "Type B Q8", q: "What does z[z[z[0]]] give?", code: "z = (2, (1, (2,), 1), 1)\nprint(z[z[z[0]]])",
     opts: ["(1, (2,), 1)", "2", "1", "(2,)"], ans: 0,
     why: "z[0] is 2. Then z[2] is 1. Then z[1] is (1, (2,), 1).",
-    hi: "Andar se bahar: 2, phir 1, phir index 1 wala dabba." }
+    tip: "Work from the inside out: 2, then 1, then the box at index 1." }
 ];
 
 var FIB = "lst = [0, 1]\na = 0\nb = 1\nfor i in range(7):\n    c = a + b\n    a = b\n    b = c\n    lst.append(c)\ntup = tuple(lst)\nprint(tup)";
@@ -634,63 +649,63 @@ var QS7 = [
   { tag: "Type B Q9", q: "What will this code produce?", code: "Tup1 = (1,) * 3\nTup1[0] = 2\nprint(Tup1)",
     opts: ["TypeError: 'tuple' object does not support item assignment", "(2, 1, 1)", "(2, 2, 2)", "(1, 1, 1)"], ans: 0,
     why: "(1,) * 3 gives (1, 1, 1). Then Tup1[0] = 2 fails because tuples are immutable.",
-    hi: "Tuple ban gaya toh badal nahi sakte." },
+    tip: "Once a tuple is made, it cannot be changed." },
   { tag: "Type B Q10", q: "What will be the output?", code: "Tup1 = ((1, 2),) * 7\nprint(len(Tup1[3:8]))",
     opts: ["4", "5", "7", "IndexError"], ans: 0,
     why: "Tup1 has 7 elements, index 0 to 6. Tup1[3:8] takes index 3 to the end, so 4 elements. Index 7 does not exist, but a slice never gives an error for that.",
-    hi: "Slice mein limit se bahar jaane par error nahi aata." },
+    tip: "A slice gives no error for going past the end." },
   { tag: "Type C Q1", q: "Why is the loop range(7) and not range(9)?", plain: true, code: FIB,
     opts: ["The list already has 2 terms, so only 7 more are needed", "range(7) runs 9 times", "The Fibonacci series has only 7 terms", "It is a mistake in the program"], ans: 0,
     why: "The list starts with 0 and 1. Nine terms minus these two is seven, so the loop adds 7 more.",
-    hi: "Do pehle se hain, saat aur chahiye." },
+    tip: "Two are already there, seven more are needed." },
   { tag: "Type C Q1", q: "Why does the program build a list first and convert it with tuple(lst) at the end?", plain: true, code: FIB,
     opts: ["A tuple has no append(), a list does", "A list is always faster", "tuple() sorts the values", "A tuple cannot hold numbers"], ans: 0,
     why: "Tuples are immutable, so you cannot append to them. Build the values in a list, then convert once.",
-    hi: "Pehle khule dabbe mein bharo, phir seal kar do." },
+    tip: "Fill an open box first, then seal it." },
   { tag: "Type C Q1", q: "What does the program print?", code: FIB,
     opts: ["(0, 1, 1, 2, 3, 5, 8, 13, 21)", "(0, 1, 2, 3, 5, 8, 13, 21, 34)", "[0, 1, 1, 2, 3, 5, 8, 13, 21]", "(1, 1, 2, 3, 5, 8, 13, 21, 34)"], ans: 0,
     why: "Each new term is the sum of the last two. It prints with round brackets because tup is a tuple.",
-    hi: "Har naya number = pichle do ka jod." },
+    tip: "Each new number = the sum of the previous two." },
   { tag: "Type C Q2(a)", q: "The user enters 1,2,3,4,5 and index 3. What value is printed?", cells: [1, 2, 3, 4, 5], code: IDX,
     opts: ["4", "3", "5", "Index is out of range"], ans: 0,
     why: "Index starts at 0, so index 3 holds the 4th value, which is 4.",
-    hi: "Index 3 matlab chautha dabba." },
+    tip: "Index 3 means the fourth box." },
   { tag: "Type C Q2(a)", q: "Why does the program check b < c first?", plain: true, code: IDX,
     opts: ["To avoid an IndexError when the index is too big", "To sort the tuple", "To count the elements", "To convert the input to a tuple"], ans: 0,
     why: "c is the length. Valid indexes are 0 to c - 1. Any index of c or more would crash the program.",
-    hi: "Pehle check karo dabba hai bhi ya nahi, phir kholo." },
+    tip: "First check that the box exists, then open it." },
   { tag: "Type C Q2(a)", q: "The user enters 1,2,3,4,5 and index 5. What happens?", cells: [1, 2, 3, 4, 5], code: IDX,
     opts: ["It prints Index is out of range", "It prints 5", "It prints 1", "IndexError"], ans: 0,
     why: "The length is 5, and 5 < 5 is False. So the else part runs.",
-    hi: "Paanch dabbe hain toh aakhri index 4 hai." },
+    tip: "With five boxes, the last index is 4." },
   { tag: "Type C Q2(b)", q: "The user enters 8. What is printed?", cells: [0, 1, 1, 2, 3, 5, 8, 13, 21], code: TERM,
     opts: ["7", "6", "8", "5"], ans: 0,
     why: "8 sits at index 6. The program prints i + 1, so it prints 7. It is the 7th term.",
-    hi: "Index 6, par ginti mein saatwan." },
+    tip: "Index 6, but seventh when we count." },
   { tag: "Type C Q2(b)", q: "Why does it print i + 1 and not i?", plain: true, code: TERM,
     opts: ["Index starts at 0, but term numbers start at 1", "To skip the first term", "Because 1 comes twice in the series", "To avoid an IndexError"], ans: 0,
     why: "The first term is at index 0. Adding 1 changes the index into a term number.",
-    hi: "Computer 0 se ginta hai, hum 1 se." },
+    tip: "The computer counts from 0, we count from 1." },
   { tag: "Type C Q2(b)", q: "What is break doing here?", plain: true, code: TERM,
     opts: ["It stops the loop once the term is found", "It ends the whole program with an error", "It skips to the next value of i", "It deletes the term from the tuple"], ans: 0,
     why: "After the match, there is no need to check the rest. Without break, entering 1 would print both 2 and 3, because 1 comes twice.",
-    hi: "Cheez mil gayi toh aage dhoondna band." },
+    tip: "Once the item is found, stop searching." },
   { tag: "Type C Q3", q: "The user types 3,1,6,7,5. What does eval() give?", code: "n = eval(input(\"Enter the numbers: \"))",
     opts: ["The tuple (3, 1, 6, 7, 5)", "The string \"3,1,6,7,5\"", "The list [3, 1, 6, 7, 5]", "The number 31675"], ans: 0,
     why: "input() gives a string. eval() runs it like Python code, and values separated by commas make a tuple.",
-    hi: "Comma se alag kiye values = tuple, yaad hai na?" },
+    tip: "Values separated by commas make a tuple." },
   { tag: "Type C Q3", q: "What are the highest and lowest values printed?", code: "tup = (3, 1, 6, 7, 5)\nprint(max(tup))\nprint(min(tup))",
     opts: ["7 and 1", "5 and 3", "6 and 1", "7 and 3"], ans: 0,
     why: "max() gives the biggest value and min() gives the smallest. The position does not matter.",
-    hi: "max sabse bada, min sabse chhota." },
+    tip: "max is the biggest, min is the smallest." },
   { tag: "Type C Q4", q: "Why are there double brackets and a comma here?", plain: true, code: "tup = ()\ntup += ((roll_num, name, marks),)",
     opts: ["To add the whole student record as one element", "To add three separate elements", "It is a typing mistake", "To convert the record into a list"], ans: 0,
     why: "(roll_num, name, marks) is one student's record. The outer brackets with the comma wrap it as a single element, so tup becomes a nested tuple.",
-    hi: "Har student ka apna chhota dabba, sab ek bade dabbe mein." },
+    tip: "Each student gets a small box, and all of them sit inside one big box." },
   { tag: "Type C Q4", q: "What is tup after this?", code: "tup = ()\ntup += (1, \"Shreya\", 85)",
     opts: ["(1, 'Shreya', 85)", "((1, 'Shreya', 85),)", "TypeError", "()"], ans: 0,
     why: "Without the extra brackets and comma, the three values are added as three separate elements. The record is not kept together.",
-    hi: "Chhota dabba nahi banaya toh saman bikhar gaya." }
+    tip: "Without the small box, the items get scattered." }
 ];
 
 var MARKS = "tup = ((89, 78, 67), (56, 89, 55), (88, 78, 90), (78, 67, 56), (45, 34, 23))";
@@ -700,55 +715,55 @@ var QS8 = [
   { tag: "Type C Q5", q: "The loop runs for 5 students. What is len(tup) at the end?", code: "tup = ()\nfor i in range(5):\n    m1 = int(input())\n    m2 = int(input())\n    m3 = int(input())\n    tup = tup + ((m1, m2, m3),)\nprint(len(tup))",
     opts: ["5", "15", "3", "1"], ans: 0,
     why: "Each round adds one element, which is a tuple of 3 marks. After 5 rounds there are 5 elements.",
-    hi: "Paanch student, paanch chhote dabbe." },
+    tip: "Five students, five small boxes." },
   { tag: "Type C Q5", q: "What is tup[1][2]?", code: MARKS + "\nprint(tup[1][2])",
     opts: ["55", "89", "78", "67"], ans: 0,
     why: "tup[1] is the second student, (56, 89, 55). Then [2] is the third subject, 55.",
-    hi: "Pehla bracket student, doosra bracket subject." },
+    tip: "The first bracket picks the student, the second picks the subject." },
   { tag: "Type C Q6", q: "What does this function return?", plain: true, code: FUNC,
     opts: ["A tuple with two values: total and average", "Only the total", "Only the average", "A list of all the marks"], ans: 0,
     why: "return (total_marks, avg_marks) sends back a tuple. A tuple is a handy way for a function to return two values together.",
-    hi: "Ek function, do jawab, ek tuple mein." },
+    tip: "One function, two answers, in one tuple." },
   { tag: "Type C Q6", q: "What does this print?", code: FUNC + "\n\nprint(totalAndAvgMarks((100, 98, 99))[0])",
     opts: ["297", "99.0", "(297, 99.0)", "100"], ans: 0,
     why: "The function returns (297, 99.0). Index [0] picks the total, 297.",
-    hi: "[0] total, [1] average." },
+    tip: "[0] is the total, [1] is the average." },
   { tag: "Type C Q6", q: "What does this print?", code: FUNC + "\n\nprint(totalAndAvgMarks((100, 98, 99))[1])",
     opts: ["99.0", "99", "297", "(297, 99.0)"], ans: 0,
     why: "Index [1] picks the average. The / operator always gives a float, so it prints 99.0 and not 99.",
-    hi: "/ ka jawab hamesha point ke saath aata hai." },
+    tip: "The answer of / always comes with a decimal point." },
   { tag: "Type C Q6", q: "What does this shorter loop print for each student?", plain: true, code: "for i in range(0, 5):\n    print(sum(t[i]))",
     opts: ["The total marks of that student", "The average marks of that student", "The total of all five students together", "The highest mark of that student"], ans: 0,
     why: "t[i] is one student's tuple of marks. sum() adds those marks. For the average, use sum(t[i]) / len(t[i]).",
-    hi: "t[i] ek student ka dabba, sum() uska total." },
+    tip: "t[i] is one student's box, and sum() gives its total." },
   { tag: "Type C Q7", q: "The user enters 1,3,5,7,9 and then 2,4,6,8,10. What is printed?", code: "tup1 = eval(input(\"First tuple: \"))\ntup2 = eval(input(\"Second tuple: \"))\ntup3 = tup1 + tup2\nprint(tup3)",
     opts: ["(1, 3, 5, 7, 9, 2, 4, 6, 8, 10)", "(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)", "(3, 7, 11, 15, 19)", "((1, 3, 5, 7, 9), (2, 4, 6, 8, 10))"], ans: 0,
     why: "+ puts all elements of the first tuple, followed by all elements of the second. It does not sort them.",
-    hi: "+ sirf jodta hai, line mein nahi lagata." },
+    tip: "+ only joins. It does not put things in order." },
   { tag: "Type C Q8", q: "What does min(str_tuple, key=len) give?", code: STRS + "\nshortest_str = min(str_tuple, key=len)",
     opts: ["\"Tuples\"", "\"Hello Python\"", "6", "\"computer science with python\""], ans: 0,
     why: "key=len tells min() to compare the strings by their length. \"Tuples\" is the shortest, with 6 characters.",
-    hi: "key=len matlab lambai dekh kar chuno." },
+    tip: "key=len means choose by length." },
   { tag: "Type C Q8", q: "What does the program print as the length of the shortest string?", code: STRS + "\nshortest_str = min(str_tuple, key=len)\nprint(len(shortest_str))",
     opts: ["6", "4", "12", "Tuples"], ans: 0,
     why: "The shortest string is \"Tuples\", and it has 6 characters.",
-    hi: "Pehle sabse chhoti string, phir uski lambai." },
+    tip: "First find the shortest string, then its length." },
   { tag: "Type C Q8", q: "What would min(str_tuple) give without key=len?", code: STRS + "\nprint(min(str_tuple))",
     opts: ["\"Hello Python\"", "\"Tuples\"", "\"computer science with python\"", "TypeError"], ans: 0,
     why: "Without a key, strings are compared like in a dictionary, and capital letters come before small letters. \"Hello Python\" comes first.",
-    hi: "Bina key ke dictionary wala order chalta hai." },
+    tip: "Without a key, dictionary order is used." },
   { tag: "Type C Q9(a)", q: "Why is it range(1, 51) and not range(1, 50)?", plain: true, code: "tup = ()\nfor i in range(1, 51):\n    tup = tup + (i ** 2,)",
     opts: ["range() stops one before the end value, so 51 is needed to include 50", "range(1, 51) runs 51 times", "It is a mistake", "Because 50 squared is 51"], ans: 0,
     why: "range(1, 51) gives 1 to 50. The end value is not included, just like the stop index in a slice.",
-    hi: "range mein bhi aakhri number shamil nahi hota." },
+    tip: "In range too, the last number is not included." },
   { tag: "Type C Q9(a)", q: "What are the first three elements of tup?", code: "tup = ()\nfor i in range(1, 51):\n    tup = tup + (i ** 2,)",
     opts: ["1, 4, 9", "1, 2, 3", "2, 4, 6", "0, 1, 4"], ans: 0,
     why: "i ** 2 means i squared. So 1, 4, 9, and it goes on till 2500.",
-    hi: "** matlab power. 3 ** 2 = 9." },
+    tip: "** means power. 3 ** 2 = 9." },
   { tag: "Type C Q9(a)", q: "What is the last element of tup?", code: "tup = ()\nfor i in range(1, 51):\n    tup = tup + (i ** 2,)\nprint(tup[-1])",
     opts: ["2500", "2401", "2601", "50"], ans: 0,
     why: "The last value of i is 50, and 50 squared is 2500.",
-    hi: "tup[-1] aakhri dabba." }
+    tip: "tup[-1] is the last box." }
 ];
 
 var ABC = "tup = ()\nfor i in range(1, 27):\n    tup = tup + (chr(i + 96) * i,)\nprint(tup)";
@@ -759,75 +774,330 @@ var QS9 = [
   { tag: "Type C Q9(b)", q: "What is the third element of tup?", code: ABC,
     opts: ["'ccc'", "'c'", "'aaa'", "'abc'"], ans: 0,
     why: "When i is 3, chr(3 + 96) is chr(99), which is 'c'. Then 'c' * 3 is 'ccc'.",
-    hi: "String ko number se guna karo toh woh repeat hoti hai." },
+    tip: "A string multiplied by a number gets repeated." },
   { tag: "Type C Q9(b)", q: "Why is 96 added to i?", plain: true, code: ABC,
     opts: ["chr(97) is 'a', so i = 1 gives 'a'", "96 is the number of letters", "To make the letters capital", "To skip the letter z"], ans: 0,
     why: "Every letter has a code number. Small 'a' is 97, 'b' is 98, and so on till 'z' at 122.",
-    hi: "Har letter ka ek roll number hota hai. a ka 97 hai." },
+    tip: "Every letter has a code number. For a it is 97." },
   { tag: "Type C Q9(b)", q: "How many elements does tup have at the end?", code: ABC,
     opts: ["26", "27", "351", "25"], ans: 0,
     why: "range(1, 27) gives 1 to 26. One element is added for each letter, a to z.",
-    hi: "26 letters, 26 dabbe." },
+    tip: "26 letters, 26 boxes." },
   { tag: "Type C Q10", q: "What does the program print?", code: PAIRS,
     opts: ["2", "1", "3", "4"], ans: 0,
     why: "Both numbers must be even. Only (4, 2) and (12, 10) pass. (2, 5) fails because of 5, and (9, 8) fails because of 9.",
-    hi: "and matlab dono shart poori honi chahiye." },
+    tip: "and means both conditions must be true." },
   { tag: "Type C Q10", q: "What is tup[i][0]?", plain: true, code: PAIRS,
     opts: ["The first number of pair number i", "The first pair", "The number of pairs", "The second number of pair number i"], ans: 0,
     why: "tup[i] picks one pair. Then [0] picks its first number and [1] picks its second.",
-    hi: "Pehla bracket jodi chunta hai, doosra uska number." },
+    tip: "The first bracket picks the pair, the second picks its number." },
   { tag: "Type C Q11", q: "seq_a is (1, 3, 5) and seq_b is (4, 5, 1, 3). What is printed?", code: SUBSET,
     opts: ["True", "False", "False then True", "Nothing"], ans: 0,
     why: "Every element of seq_a is also in seq_b. The loop finishes without a break, so the else part prints True.",
-    hi: "Sab mil gaye, toh True." },
+    tip: "Everything was found, so True." },
   { tag: "Type C Q11", q: "seq_a is (1, 2) and seq_b is (1, 3). What is printed?", code: SUBSET,
     opts: ["False", "True", "False then True", "True then False"], ans: 0,
     why: "2 is not in seq_b. So it prints False and breaks out. Because of the break, the else part is skipped.",
-    hi: "Ek bhi nahi mila, toh False aur loop band." },
+    tip: "Even one missing item means False, and the loop stops." },
   { tag: "Type C Q11", q: "When does the else part of a for loop run?", plain: true, code: SUBSET,
     opts: ["Only when the loop finishes without hitting break", "Every time the if condition is False", "Only when break runs", "Before the loop starts"], ans: 0,
     why: "Here else belongs to the for, not to the if. It runs once at the end, but only if break never happened.",
-    hi: "Loop poora chala bina break ke, tabhi else chalega." },
+    tip: "The else runs only if the loop finished without a break." },
   { tag: "Type C Q12", q: "The user enters 2,4,8,10. What is printed?", code: "tup = eval(input(\"Enter the numeric tuple: \"))\ntotal = sum(tup)\ntup_length = len(tup)\nmean = total / tup_length\nprint(\"Mean of tuple:\", mean)",
     opts: ["Mean of tuple: 6.0", "Mean of tuple: 6", "Mean of tuple: 24", "Mean of tuple: 4"], ans: 0,
     why: "The sum is 24 and there are 4 values. 24 / 4 is 6.0. The / operator always gives a float.",
-    hi: "Mean = sabka jod, bhaag ginti." },
+    tip: "Mean = total of all values divided by the count." },
   { tag: "Type C Q13", q: "tup is (2, 4, 5, 2, 5, 2). What is printed?", code: MODE,
     opts: ["mode: 2", "mode: 5", "mode: 3", "mode: 4"], ans: 0,
     why: "2 comes 3 times, 5 comes 2 times, and 4 comes once. The mode is the value that comes most often.",
-    hi: "Mode = jo sabse zyada baar aaye." },
+    tip: "Mode = the value that comes most often." },
   { tag: "Type C Q13", q: "What does tup.count(i) do?", plain: true, code: MODE,
     opts: ["Tells how many times i comes in the tuple", "Tells the position of i", "Tells the length of the tuple", "Adds i to the tuple"], ans: 0,
     why: "count() counts how many times a value occurs. (2, 4, 5, 2, 5, 2).count(2) is 3.",
-    hi: "count() ginti karta hai, index() pata batata hai." },
+    tip: "count() counts. index() gives the position." },
   { tag: "Type C Q13", q: "tup is (2, 5, 2, 5). Both come twice. What is printed?", code: MODE,
     opts: ["mode: 2", "mode: 5", "mode: 0", "Error"], ans: 0,
     why: "The check is maxCount < count. When 5 also has a count of 2, 2 < 2 is False, so mode stays at 2.",
-    hi: "Barabari mein jo pehle aaya, wahi rehta hai." },
+    tip: "In a tie, the one that came first stays." },
   { tag: "Type C Q14", q: "What do the two lines print?", code: "import statistics\ntup = (2, 3, 4, 5, 6, 7, 8, 9, 10)\nprint(sum(tup) / len(tup))\nprint(statistics.mean(tup))",
     opts: ["6.0 and 6", "6 and 6.0", "6.0 and 6.0", "54 and 9"], ans: 0,
     why: "Both give the same mean. sum / len uses /, so it gives the float 6.0. statistics.mean() gives 6 here because all values are integers and the mean is whole.",
-    hi: "Jawab same, bas likhne ka tareeka alag." },
+    tip: "Same answer, only written differently." },
   { tag: "Type C Q15", q: "What is the mean of the first inner tuple?", code: "tup1 = ((1, 2), (3, 4.15, 5.15), (7, 8, 12, 15))\nmean = sum(tup1[0]) / len(tup1[0])\nprint(mean)",
     opts: ["1.5", "3", "1", "2.0"], ans: 0,
     why: "tup1[0] is (1, 2). The sum is 3 and the length is 2, so the mean is 1.5.",
-    hi: "Har chhote dabbe ka apna mean." },
+    tip: "Each small box has its own mean." },
   { tag: "Type C Q15", q: "What is the mean of the third inner tuple?", code: "tup1 = ((1, 2), (3, 4.15, 5.15), (7, 8, 12, 15))\nmean = sum(tup1[2]) / len(tup1[2])\nprint(mean)",
     opts: ["10.5", "42", "10", "14.0"], ans: 0,
     why: "tup1[2] is (7, 8, 12, 15). The sum is 42 and the length is 4, so the mean is 10.5.",
-    hi: "42 bhaag 4." },
+    tip: "42 divided by 4." },
   { tag: "Type C Q15", q: "How is the mean of means found?", plain: true, code: "total_mean = total_mean + mean    # inside the loop\nprint(total_mean / tup1_len)       # after the loop",
     opts: ["Add the three means, then divide by 3", "Add all 9 numbers, then divide by 9", "Take the biggest of the three means", "Multiply the three means"], ans: 0,
     why: "The three means are 1.5, 4.1 and 10.5. Their sum is 16.1, and 16.1 / 3 is about 5.3667.",
-    hi: "Pehle har dabbe ka mean, phir un means ka mean." }
+    tip: "First the mean of each box, then the mean of those means." }
+];
+
+var MARKS5 = "tup = ((89, 78, 67), (56, 89, 55), (88, 78, 90), (78, 67, 56), (45, 34, 23))";
+var PROGS = [
+  { tag: "Type C Q1", title: "Fibonacci tuple", task: "Create a tuple with the first 9 terms of the Fibonacci series.",
+    code: ["lst = [0, 1]", "a = 0", "b = 1", "for i in range(«7»):", "    c = a «+» b", "    a = b", "    b = c", "    lst.«append»(c)", "tup = «tuple»(lst)", "print(tup)"].join("\n"),
+    extra: ["9", "list", "add", "-"],
+    idea: "In the Fibonacci series, each new term is the sum of the two terms before it.",
+    steps: [
+      ["lst = [0, 1]", "Start with a list holding the first two terms. We use a list because a tuple has no append()."],
+      ["a = 0\nb = 1", "a and b remember the last two terms."],
+      ["for i in range(7):", "Two terms are already there. 9 - 2 = 7, so the loop runs 7 times."],
+      ["c = a + b", "The new term is the sum of the last two."],
+      ["a = b\nb = c", "Shift forward: the old b becomes a, and the new term becomes b."],
+      ["lst.append(c)", "Add the new term at the end of the list."],
+      ["tup = tuple(lst)", "Convert the finished list into a tuple."]
+    ],
+    inp: [], out: "(0, 1, 1, 2, 3, 5, 8, 13, 21)",
+    tip: "Fill an open box (a list) first, then seal it into a tuple." },
+
+  { tag: "Type C Q2(a)", title: "Value at an index", task: "Take a tuple and an index from the user. Print the value at that index, or a message if the index is out of range.",
+    code: ["tup = eval(input(\"Enter the elements of tuple: \"))", "b = «int»(input(\"Enter the index value: \"))", "c = «len»(tup)", "if b «<» c:", "    print(\"value at index\", b, \"is:\", tup[«b»])", "else:", "    print(\"Index is out of range\")"].join("\n"),
+    extra: ["str", "sum", ">", "c"],
+    idea: "Check that the index exists before using it, so the program does not crash.",
+    steps: [
+      ["tup = eval(input(...))", "input() gives a string like \"1,2,3,4,5\". eval() turns it into the tuple (1, 2, 3, 4, 5)."],
+      ["b = int(input(...))", "The index must be a whole number, so int() converts the typed text."],
+      ["c = len(tup)", "c is the number of elements. Valid indexes are 0 to c - 1."],
+      ["if b < c:", "The index is valid only if it is smaller than the length."],
+      ["tup[b]", "Pick the value at index b."],
+      ["else:", "If the index is too big, print a message. Without this check we would get an IndexError."]
+    ],
+    inp: ["1,2,3,4,5", "3"], out: "value at index 3 is: 4",
+    tip: "First check that the box exists, then open it." },
+
+  { tag: "Type C Q2(b)", title: "Which term is it?", task: "A tuple holds Fibonacci terms. Take a term from the user and print its position (1st, 2nd, 3rd and so on).",
+    code: ["t = (0, 1, 1, 2, 3, 5, 8, 13, 21)", "n = int(input(\"Enter a term: \"))", "l = len(t)", "for i in «range»(0, l):", "    if t[«i»] «==» n:", "        print(i «+» 1)", "        «break»"].join("\n"),
+    extra: ["=", "n", "continue", "-"],
+    idea: "Look at each element one by one. When it matches, print its position and stop.",
+    steps: [
+      ["t = (0, 1, 1, 2, 3, 5, 8, 13, 21)", "The Fibonacci terms are kept ready in a tuple."],
+      ["l = len(t)", "l is 9, the number of terms."],
+      ["for i in range(0, l):", "i goes from 0 to 8, one index at a time."],
+      ["if t[i] == n:", "Compare the element at index i with the number typed. == checks if two values are equal."],
+      ["print(i + 1)", "Index starts at 0 but term numbers start at 1, so we add 1."],
+      ["break", "Stop the loop after the first match. Without it, entering 1 would print both 2 and 3."]
+    ],
+    inp: ["8"], out: "7",
+    tip: "The computer counts from 0, we count from 1. That is why it is i + 1." },
+
+  { tag: "Type C Q3", title: "Highest and lowest", task: "Take a tuple of numbers from the user. Print the highest and the lowest value.",
+    code: ["tup = «eval»(input(\"Enter the numbers: \"))", "print(\"Highest value:\", «max»(tup))", "print(\"Lowest value:\", «min»(tup))"].join("\n"),
+    extra: ["int", "sum", "len", "sorted"],
+    idea: "Python already has functions for the biggest and smallest value in a tuple.",
+    steps: [
+      ["tup = eval(input(...))", "The user types 3,1,6,7,5 and eval() makes it the tuple (3, 1, 6, 7, 5). int() would fail here because there are many numbers."],
+      ["max(tup)", "Gives the biggest value in the tuple."],
+      ["min(tup)", "Gives the smallest value in the tuple."]
+    ],
+    inp: ["3,1,6,7,5"], out: "Highest value: 7\nLowest value: 1",
+    tip: "max is the biggest, min is the smallest." },
+
+  { tag: "Type C Q4", title: "Student records", task: "Create a nested tuple. Each element stores one student's roll number, name and marks.",
+    code: ["tup = «()»", "n = int(input(\"How many students? \"))", "for i in «range»(n):", "    roll_num = int(input(\"Roll number: \"))", "    name = input(\"Name: \")", "    marks = int(input(\"Marks: \"))", "    tup = tup «+» ((roll_num, name, marks)«,»)", "print(tup)"].join("\n"),
+    extra: ["[]", "*", "len", ";"],
+    idea: "Each student is a small tuple. All the small tuples sit inside one big tuple.",
+    steps: [
+      ["tup = ()", "Start with an empty tuple."],
+      ["for i in range(n):", "Repeat the steps once for every student."],
+      ["name = input(\"Name: \")", "A name is text, so no int() is needed. Roll number and marks are numbers, so they use int()."],
+      ["(roll_num, name, marks)", "One student's record, packed as a tuple."],
+      ["((roll_num, name, marks),)", "The outer brackets and the comma make a tuple with one element: the whole record."],
+      ["tup = tup + (...)", "A tuple cannot be changed, so we join and store a new tuple back in tup."]
+    ],
+    inp: ["2", "1", "Shreya", "85", "2", "Nikhil", "90"], out: "((1, 'Shreya', 85), (2, 'Nikhil', 90))",
+    tip: "Each student gets a small box, all inside one big box. Forget the comma and the items scatter." },
+
+  { tag: "Type C Q5", title: "Marks of 5 students", task: "Store the marks of 5 students in 3 subjects as a nested tuple.",
+    code: ["tup = ()", "for i in range(«5»):", "    m1 = int(input(\"Marks in subject 1: \"))", "    m2 = int(input(\"Marks in subject 2: \"))", "    m3 = int(input(\"Marks in subject 3: \"))", "    tup = tup + ((m1, m2, «m3»)«,»)", "print(tup)", "print(«len»(tup))"].join("\n"),
+    extra: ["3", "15", "sum", "m1"],
+    idea: "Same pattern as student records: one small tuple of 3 marks for each student.",
+    steps: [
+      ["for i in range(5):", "There are 5 students, so the loop runs 5 times."],
+      ["m1, m2, m3", "Three marks are read for one student."],
+      ["((m1, m2, m3),)", "The three marks are packed as one element. The comma is a must."],
+      ["tup = tup + (...)", "Join the new student's marks to the tuple."],
+      ["print(len(tup))", "Prints 5, not 15. Each student counts as one element."]
+    ],
+    inp: ["89", "78", "67", "56", "89", "55", "88", "78", "90", "78", "67", "56", "45", "34", "23"],
+    inpShow: "89 78 67, then 56 89 55, then 88 78 90,\nthen 78 67 56, then 45 34 23 (one number at a time)",
+    out: "((89, 78, 67), (56, 89, 55), (88, 78, 90), (78, 67, 56), (45, 34, 23))\n5",
+    tip: "Five students, five small boxes." },
+
+  { tag: "Type C Q6", title: "Total and average (function)", task: "Write a function that takes one student's marks and returns the total and the average. Use it for all 5 students.",
+    code: ["«def» totalAndAvgMarks(x):", "    total_marks = «sum»(x)", "    avg_marks = total_marks / «len»(x)", "    «return» (total_marks, avg_marks)", "", MARKS5, "for i in range(len(tup)):", "    total, avg = totalAndAvgMarks(tup[«i»])", "    print(\"Student\", i + 1, \"Total:\", total, \"Average:\", avg)"].join("\n"),
+    extra: ["print", "max", "function", "0"],
+    idea: "A function can send back two answers at once by returning a tuple.",
+    steps: [
+      ["def totalAndAvgMarks(x):", "def starts a function. x will hold one student's marks, like (89, 78, 67)."],
+      ["total_marks = sum(x)", "sum() adds all the marks."],
+      ["avg_marks = total_marks / len(x)", "Average = total divided by the number of subjects."],
+      ["return (total_marks, avg_marks)", "Send both answers back together as a tuple."],
+      ["for i in range(len(tup)):", "Go through the 5 students, index 0 to 4."],
+      ["total, avg = totalAndAvgMarks(tup[i])", "tup[i] is one student's marks. The returned tuple is unpacked into total and avg."]
+    ],
+    inp: [], out: "Student 1 Total: 234 Average: 78.0\nStudent 2 Total: 200 Average: 66.66666666666667\nStudent 3 Total: 256 Average: 85.33333333333333\nStudent 4 Total: 201 Average: 67.0\nStudent 5 Total: 102 Average: 34.0",
+    tip: "One function, two answers, in one tuple." },
+
+  { tag: "Type C Q6", title: "Total and average (short way)", task: "Print the total and average marks of each of the 5 students, without writing a function.",
+    code: ["t = ((89, 78, 67), (56, 89, 55), (88, 78, 90), (78, 67, 56), (45, 34, 23))", "for i in range(0, «5»):", "    total = «sum»(t[«i»])", "    print(total, total «/» 3)"].join("\n"),
+    extra: ["3", "len", "*", "0"],
+    idea: "t[i] is one student's tuple of marks, and sum() adds them.",
+    steps: [
+      ["for i in range(0, 5):", "i goes 0, 1, 2, 3, 4. One round for each student."],
+      ["total = sum(t[i])", "t[i] is the marks of student i. sum() gives the total."],
+      ["total / 3", "There are 3 subjects, so dividing by 3 gives the average. / always gives a decimal answer."]
+    ],
+    inp: [], out: "234 78.0\n200 66.66666666666667\n256 85.33333333333333\n201 67.0\n102 34.0",
+    tip: "t[i] is one student's box, and sum() gives its total." },
+
+  { tag: "Type C Q7", title: "Join two tuples", task: "Take two tuples from the user and make a third tuple that has the elements of both.",
+    code: ["tup1 = eval(input(\"Enter the first tuple: \"))", "tup2 = «eval»(input(\"Enter the second tuple: \"))", "tup3 = tup1 «+» tup2", "«print»(tup3)"].join("\n"),
+    extra: ["int", "*", "append", "input"],
+    idea: "The + operator joins two tuples into a new tuple.",
+    steps: [
+      ["tup1 = eval(input(...))", "Read the first tuple."],
+      ["tup2 = eval(input(...))", "Read the second tuple the same way."],
+      ["tup3 = tup1 + tup2", "+ puts all elements of tup1 first, then all elements of tup2. It does not sort them and does not add the numbers."],
+      ["print(tup3)", "Show the joined tuple."]
+    ],
+    inp: ["1,3,5,7,9", "2,4,6,8,10"], out: "(1, 3, 5, 7, 9, 2, 4, 6, 8, 10)",
+    tip: "+ only joins, like coupling two trains." },
+
+  { tag: "Type C Q8", title: "Shortest string", task: "Given a tuple of strings, find the length of the shortest string.",
+    code: ["str_tuple = (\"computer science with python\",", "             \"Hello Python\", \"Hello World\", \"Tuples\")", "shortest_str = «min»(str_tuple, key=«len»)", "shortest_len = «len»(shortest_str)", "print(\"Length of the shortest string:\", shortest_len)"].join("\n"),
+    extra: ["max", "sum", "sorted", "str"],
+    idea: "min() can compare by length if you tell it to with key=len.",
+    steps: [
+      ["min(str_tuple, key=len)", "key=len tells min() to compare the strings by their length. It gives back \"Tuples\", the shortest one."],
+      ["shortest_len = len(shortest_str)", "Now find the length of that string. \"Tuples\" has 6 characters."],
+      ["print(...)", "Print the answer."]
+    ],
+    inp: [], out: "Length of the shortest string: 6",
+    tip: "key=len means choose by length. Without a key, dictionary order is used." },
+
+  { tag: "Type C Q9(a)", title: "Squares of 1 to 50", task: "Create a tuple containing the squares of the integers 1 to 50.",
+    code: ["tup = ()", "for i in range(«1», «51»):", "    tup = tup + (i «**» 2«,»)", "print(tup)"].join("\n"),
+    extra: ["0", "50", "*", "^"],
+    idea: "Start with an empty tuple and join one square to it in each round.",
+    steps: [
+      ["tup = ()", "Start with an empty tuple."],
+      ["for i in range(1, 51):", "range(1, 51) gives 1 to 50. The end value 51 is not included."],
+      ["i ** 2", "** means power. i ** 2 is i squared."],
+      ["(i ** 2,)", "The comma makes it a single element tuple, so it can be joined with +."],
+      ["tup = tup + (...)", "Join it to the tuple built so far."]
+    ],
+    inp: [], out: "", outShow: "(1, 4, 9, 16, 25, ... 2304, 2401, 2500)",
+    tip: "In range, the last number is not included. And ** means power." },
+
+  { tag: "Type C Q9(b)", title: "a, bb, ccc ... tuple", task: "Create the tuple ('a', 'bb', 'ccc', 'dddd', ...) up to 26 copies of 'z'.",
+    code: ["tup = ()", "for i in range(1, «27»):", "    tup = tup + («chr»(i + «96») * «i»,)", "print(tup)"].join("\n"),
+    extra: ["26", "97", "ord", "str"],
+    idea: "Every letter has a code number. chr() turns a code number into its letter.",
+    steps: [
+      ["for i in range(1, 27):", "i goes from 1 to 26, one for each letter."],
+      ["chr(i + 96)", "The code of 'a' is 97. So i = 1 gives chr(97) which is 'a', i = 2 gives 'b', and so on."],
+      ["chr(i + 96) * i", "A string times a number repeats it. For i = 3 we get 'ccc'."],
+      ["(... ,)", "The comma makes it a single element tuple so it can be joined."]
+    ],
+    inp: [], out: "", outShow: "('a', 'bb', 'ccc', 'dddd', 'eeeee', ... 26 times 'z')",
+    tip: "Every letter has a code number. For a it is 97." },
+
+  { tag: "Type C Q10", title: "Count even pairs", task: "Given a tuple of pairs, count the pairs in which both numbers are even.",
+    code: ["tup = ((2, 5), (4, 2), (9, 8), (12, 10))", "count = «0»", "for i in range(«len»(tup)):", "    if tup[i][0] % 2 == 0 «and» tup[i][«1»] % 2 == 0:", "        count = count + 1", "print(\"Number of pairs with both even:\", count)"].join("\n"),
+    extra: ["or", "2", "sum", "i"],
+    idea: "Check both numbers of each pair. Count the pair only if both pass.",
+    steps: [
+      ["count = 0", "A counter that starts at zero."],
+      ["for i in range(len(tup)):", "Go through each pair by its index."],
+      ["tup[i][0]\ntup[i][1]", "tup[i] is one pair. [0] is its first number and [1] is its second."],
+      ["% 2 == 0", "% gives the remainder. If the remainder after dividing by 2 is 0, the number is even."],
+      ["and", "Both conditions must be true. With or, a pair with only one even number would also be counted."],
+      ["count = count + 1", "Add 1 each time a pair passes."]
+    ],
+    inp: [], out: "Number of pairs with both even: 2",
+    tip: "and means both conditions must be true." },
+
+  { tag: "Type C Q11", title: "Is every element present?", task: "Take two tuples. Print True if every element of the first is also in the second, otherwise print False.",
+    code: ["seq_a = eval(input(\"Enter the first tuple: \"))", "seq_b = eval(input(\"Enter the second tuple: \"))", "for i in «seq_a»:", "    if i «not in» seq_b:", "        print(\"False\")", "        «break»", "«else»:", "    print(\"True\")"].join("\n"),
+    extra: ["seq_b", "in", "continue", "elif"],
+    idea: "Search for one element that is missing. If none is missing, the answer is True.",
+    steps: [
+      ["for i in seq_a:", "Take the elements of the first tuple one by one."],
+      ["if i not in seq_b:", "Check if this element is missing from the second tuple."],
+      ["print(\"False\")\nbreak", "One missing element is enough. Print False and stop the loop."],
+      ["else:", "This else belongs to the for loop. It runs only when the loop finishes without a break."],
+      ["print(\"True\")", "Nothing was missing, so print True."]
+    ],
+    inp: ["1,3,5", "4,5,1,3"], out: "True",
+    tip: "The else runs only if the loop finished without a break." },
+
+  { tag: "Type C Q12", title: "Mean of a tuple", task: "Take a tuple of numbers and print its mean (average).",
+    code: ["tup = eval(input(\"Enter the numeric tuple: \"))", "total = «sum»(tup)", "tup_length = «len»(tup)", "mean = total «/» tup_length", "print(\"Mean of tuple:\", mean)"].join("\n"),
+    extra: ["max", "count", "*", "//"],
+    idea: "Mean = sum of all values divided by the number of values.",
+    steps: [
+      ["total = sum(tup)", "Add all the values."],
+      ["tup_length = len(tup)", "Count how many values there are."],
+      ["mean = total / tup_length", "Divide the total by the count. / always gives a decimal answer like 6.0."]
+    ],
+    inp: ["2,4,8,10"], out: "Mean of tuple: 6.0",
+    tip: "Mean = total of all values divided by the count." },
+
+  { tag: "Type C Q13", title: "Mode of a tuple", task: "Take a tuple of numbers and print its mode, the value that comes most often.",
+    code: ["tup = eval(input(\"Enter the numeric tuple: \"))", "maxCount = 0", "mode = 0", "for i in «tup»:", "    count = tup.«count»(i)", "    if maxCount «<» count:", "        maxCount = «count»", "        mode = «i»", "print(\"mode:\", mode)"].join("\n"),
+    extra: ["index", ">", "mode", "len"],
+    idea: "Count how many times each value comes, and remember the one with the highest count.",
+    steps: [
+      ["maxCount = 0\nmode = 0", "maxCount remembers the highest count seen so far. mode remembers which value had it."],
+      ["for i in tup:", "Take each value of the tuple one by one."],
+      ["count = tup.count(i)", "count() tells how many times i comes in the tuple."],
+      ["if maxCount < count:", "Is this count bigger than the best so far?"],
+      ["maxCount = count\nmode = i", "If yes, this value is the new leader. Save its count and the value."],
+      ["print(\"mode:\", mode)", "After the loop, mode holds the most frequent value."]
+    ],
+    inp: ["2,4,5,2,5,2"], out: "mode: 2",
+    tip: "Mode = the value that comes most often. count() does the counting." },
+
+  { tag: "Type C Q14", title: "Mean in two ways", task: "Find the mean of a tuple, first with sum() and len(), then with the statistics module.",
+    code: ["«import» statistics", "tup = (2, 3, 4, 5, 6, 7, 8, 9, 10)", "tup_len = len(tup)", "mean1 = «sum»(tup) / tup_len", "mean2 = statistics.«mean»(tup)", "print(\"Mean using sum and len:\", mean1)", "print(\"Mean using statistics:\", mean2)"].join("\n"),
+    extra: ["from", "mode", "max", "include"],
+    idea: "You can calculate the mean yourself, or use a ready function from a module.",
+    steps: [
+      ["import statistics", "Bring in the statistics module. It has ready functions like mean(), median() and mode()."],
+      ["mean1 = sum(tup) / tup_len", "The manual way: total divided by count. It gives 6.0."],
+      ["mean2 = statistics.mean(tup)", "The ready-made way. Write the module name, a dot, then the function name. It gives 6."]
+    ],
+    inp: [], out: "Mean using sum and len: 6.0\nMean using statistics: 6",
+    tip: "A module is a toolbox. Import it, then use its tools." },
+
+  { tag: "Type C Q15", title: "Mean of means", task: "Given a nested tuple, print the mean of each inner tuple, and then the mean of those means.",
+    code: ["tup1 = ((1, 2), (3, 4.15, 5.15), (7, 8, 12, 15))", "total_mean = «0»", "tup1_len = len(tup1)", "for i in range(tup1_len):", "    mean = sum(tup1[«i»]) / «len»(tup1[i])", "    print(\"Mean\", i + 1, \":\", mean)", "    total_mean = total_mean «+» mean", "print(\"Mean of means:\", total_mean / «tup1_len»)"].join("\n"),
+    extra: ["1", "sum", "*", "mean"],
+    idea: "Find the mean of each small tuple, add those means up, then divide by how many small tuples there are.",
+    steps: [
+      ["total_mean = 0", "This will collect the sum of all the means."],
+      ["tup1_len = len(tup1)", "There are 3 inner tuples, so this is 3."],
+      ["mean = sum(tup1[i]) / len(tup1[i])", "tup1[i] is one inner tuple. Its mean is its sum divided by its own length."],
+      ["total_mean = total_mean + mean", "Add this mean to the running total."],
+      ["total_mean / tup1_len", "After the loop, divide the total of the means by 3."]
+    ],
+    inp: [], out: "",
+    outShow: "Mean 1 : 1.5\nMean 2 : 4.1 (Python may show 4.1000000000000005)\nMean 3 : 10.5\nMean of means: 5.366666666666667",
+    tip: "First the mean of each box, then the mean of those means." }
 ];
 
 var SETS = { 1: QS1, 2: QS2, 3: QS3, 4: QS4, 5: QS5, 6: QS6, 7: QS7, 8: QS8, 9: QS9 };
 var SET_COUNT = 9;
 var QS = QS1;
 
-var state = { set: 1, order: [], pos: 0, score: 0, streak: 0, best: 0, missed: [] };
+var state = { mode: "quiz", set: 1, order: [], pos: 0, score: 0, streak: 0, best: 0, missed: [] };
 function startSet(n) {
+  state.mode = "quiz";
   state.set = n;
   QS = SETS[n] || QS1;
   document.getElementById("sub").textContent = "Class 11 Python, Tuples sheet, page " + n;
@@ -857,6 +1127,14 @@ function saveBest(n) {
   try { localStorage.setItem("tupleTapBest", String(n)); } catch (e) {}
 }
 function hud() {
+  if (state.mode === "prog") {
+    var d = doneCount();
+    document.getElementById("sScore").textContent = d + "/" + PROGS.length;
+    document.getElementById("sStreak").textContent = state.streak;
+    document.getElementById("sBest").textContent = state.best;
+    document.getElementById("bar").style.width = (d / PROGS.length * 100) + "%";
+    return;
+  }
   document.getElementById("sScore").textContent = state.score + "/" + state.order.length;
   document.getElementById("sStreak").textContent = state.streak;
   document.getElementById("sBest").textContent = state.best;
@@ -903,7 +1181,8 @@ function ways(list) {
 function showIntro() {
   state.inIntro = true;
   hud();
-  var started = state.pos > 0 || state.answered;
+  var inProg = state.mode === "prog";
+  var started = inProg || state.pos > 0 || state.answered;
   card.textContent = "";
   card.appendChild(el("div", "tag", "Read this first  ·  2 minutes"));
   card.appendChild(el("h2", "", "How tuples work"));
@@ -912,14 +1191,14 @@ function showIntro() {
     el("pre", "", "t = (10, 20, 30)"),
     strip([10, 20, 30]),
     el("p", "", "Each value has an index. Counting starts at 0. So t[0] is 10 and t[-1] is 30."),
-    el("p", "hi", "Jaise train ke dibbe: har dibbe ka number fix hai, aur ginti 0 se shuru hoti hai.")
+    el("p", "tip", "Remember: like the coaches of a train, each box has a fixed number, and counting starts at 0.")
   ]));
 
   card.appendChild(lesson("2. A tuple cannot be changed (immutable)", [
     el("pre", "", "t[0] = 99\n# TypeError: 'tuple' object does not support item assignment"),
     el("p", "", "You cannot change, add or remove an element. To get a different tuple, make a new one."),
     el("pre", "", "t = t + (40,)\n# t is now (10, 20, 30, 40), a new tuple"),
-    el("p", "hi", "Tuple sealed dabba hai, list khula dabba. Sealed dabbe ko badalna ho toh naya dabba pack karo.")
+    el("p", "tip", "Remember: a tuple is a sealed box, a list is an open box. To change a sealed box, pack a new one.")
   ]));
 
   card.appendChild(lesson("3. Different ways of writing a tuple", [
@@ -931,7 +1210,7 @@ function showIntro() {
       ["t = ()\nt = tuple()", "Empty tuple. Two ways."],
       ["t = (1, \"python\", 2.5, (3, 4))", "Mixed types are fine. A tuple inside a tuple is called a nested tuple."]
     ]),
-    el("p", "hi", "Yaad rakho: bracket nahi, comma tuple banata hai.")
+    el("p", "tip", "Remember: the comma makes the tuple, not the brackets.")
   ]));
 
   card.appendChild(lesson("4. What + and * do", [
@@ -942,13 +1221,13 @@ function showIntro() {
   card.appendChild(lesson("5. Slicing: taking a part of a tuple", [
     el("pre", "", "t = (10, 20, 30, 40, 50)\nt[1:3]    # (20, 30)\nt[:2]     # (10, 20)\nt[2:]     # (30, 40, 50)\nt[:-1]    # (10, 20, 30, 40)"),
     el("p", "", "t[start:stop] starts at index start and ends just before index stop. The stop index is not included."),
-    el("p", "hi", "\"1 se 3 tak\" matlab index 1 aur 2. Index 3 shamil nahi.")
+    el("p", "tip", "Remember: \"from 1 to 3\" means index 1 and 2. Index 3 is not included.")
   ]));
 
   card.appendChild(lesson("6. Unpacking and searching", [
     el("pre", "", "a, b, c = (1, 2, 3)     # a = 1, b = 2, c = 3\n\nt = (1, 3, 5)\n3 in t        # True\n4 in t        # False\nt.index(3)    # 1\nt.index(4)    # ValueError"),
     el("p", "", "Unpacking gives each value to one variable, so the counts must match. in tells if a value is present. index() tells its position and gives an error if the value is missing."),
-    el("p", "hi", "in poochta hai \"hai ya nahi\", index() poochta hai \"kahan hai\".")
+    el("p", "tip", "Remember: in asks \"is it there?\". index() asks \"where is it?\".")
   ]));
 
   var row = el("div", "row");
@@ -959,12 +1238,12 @@ function showIntro() {
     row.appendChild(b);
   }
   if (started) {
-    var go = el("button", "btn", "Back to the quiz");
+    var go = el("button", "btn", inProg ? "Back to the program" : "Back to the quiz");
     go.type = "button";
     go.addEventListener("click", resumeQuiz);
     row.appendChild(go);
     for (var n = 1; n <= SET_COUNT; n++) {
-      if (n !== state.set) setBtn(n, "btn ghost", "Switch to Page " + n + " (" + SETS[n].length + ")");
+      if (inProg || n !== state.set) setBtn(n, "btn ghost", "Switch to Page " + n + " (" + SETS[n].length + ")");
     }
   } else {
     for (var m = 1; m <= SET_COUNT; m++) {
@@ -972,9 +1251,17 @@ function showIntro() {
     }
   }
   card.appendChild(lesson("Pick a quiz", [row]));
+  var pb = el("button", "btn", "Program practice (" + PROGS.length + " programs)");
+  pb.type = "button";
+  pb.addEventListener("click", function () { startPrograms(inProg ? prog.i : 0); });
+  card.appendChild(lesson("Practice the programs", [
+    el("p", "", "Fill in the blanks in each Type C program. After you check, every line is explained."),
+    pb
+  ]));
   window.scrollTo(0, 0);
 }
 function resumeQuiz() {
+  if (state.mode === "prog") { renderProgram(); window.scrollTo(0, 0); return; }
   state.inIntro = false;
   if (state.answered) { state.pos++; state.answered = false; }
   if (state.pos >= state.order.length) showEnd(); else showQuestion();
@@ -1023,9 +1310,9 @@ function answer(btn, ok, q, qi, opts) {
     state.missed.push(qi);
   }
   var fb = el("div", "fb");
-  fb.appendChild(el("div", "verdict " + (ok ? "ok" : "no"), ok ? "Sahi jawab!" : "Not this time."));
+  fb.appendChild(el("div", "verdict " + (ok ? "ok" : "no"), ok ? "Correct!" : "Not this time."));
   fb.appendChild(el("p", "", q.why));
-  fb.appendChild(el("p", "hi", q.hi));
+  if (q.tip) fb.appendChild(el("p", "tip", "Remember: " + q.tip));
   var last = state.pos === state.order.length - 1;
   var next = el("button", "btn", last ? "See my result" : "Next question");
   next.type = "button";
@@ -1086,6 +1373,175 @@ function showEnd() {
   row.appendChild(sw);
   card.appendChild(row);
 }
+var prog = { i: 0, parts: [], answers: [], fills: [], bank: [], active: 0, shown: false, solved: false, done: {} };
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem("tupleTapProgs") || "{}") || {}; } catch (e) { return {}; }
+}
+function saveDone() {
+  try { localStorage.setItem("tupleTapProgs", JSON.stringify(prog.done)); } catch (e) {}
+}
+function doneCount() {
+  var c = 0;
+  for (var i = 0; i < PROGS.length; i++) if (prog.done[i]) c++;
+  return c;
+}
+function startPrograms(i) {
+  state.mode = "prog";
+  document.getElementById("sub").textContent = "Class 11 Python, Tuples sheet, program practice";
+  openProgram(i || 0);
+  window.scrollTo(0, 0);
+}
+function openProgram(i) {
+  var p = PROGS[i];
+  var re = /«(.*?)»/g, last = 0, m;
+  prog.i = i; prog.parts = []; prog.answers = [];
+  while ((m = re.exec(p.code))) {
+    prog.parts.push(p.code.slice(last, m.index));
+    prog.parts.push(prog.answers.length);
+    prog.answers.push(m[1]);
+    last = re.lastIndex;
+  }
+  prog.parts.push(p.code.slice(last));
+  prog.fills = prog.answers.map(function () { return ""; });
+  var words = [];
+  prog.answers.concat(p.extra || []).forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); });
+  prog.bank = shuffle(words);
+  prog.active = 0; prog.shown = false; prog.solved = false;
+  renderProgram();
+}
+function renderProgram() {
+  state.inIntro = false;
+  hud();
+  var p = PROGS[prog.i];
+  var blanks = [];
+  card.textContent = "";
+  card.appendChild(el("div", "tag", "Program " + (prog.i + 1) + " of " + PROGS.length + "  ·  Sheet " + p.tag));
+  card.appendChild(el("h2", "", p.title));
+  card.appendChild(el("p", "", p.task));
+
+  var nav = el("div", "pnav");
+  PROGS.forEach(function (x, n) {
+    var b = el("button", "pnum" + (prog.done[n] ? " done" : "") + (n === prog.i ? " cur" : ""), String(n + 1));
+    b.type = "button";
+    b.setAttribute("aria-label", "Program " + (n + 1) + (prog.done[n] ? ", done" : ""));
+    b.addEventListener("click", function () { openProgram(n); });
+    nav.appendChild(b);
+  });
+  card.appendChild(nav);
+
+  function paint(n) {
+    var b = blanks[n];
+    b.textContent = prog.fills[n] || "____";
+    b.classList.toggle("active", n === prog.active && !prog.solved);
+  }
+  function setActive(n) {
+    prog.active = n;
+    for (var k = 0; k < blanks.length; k++) paint(k);
+  }
+  var pre = el("pre", "fill");
+  prog.parts.forEach(function (part) {
+    if (typeof part === "string") { pre.appendChild(document.createTextNode(part)); return; }
+    var b = el("button", "blank", "");
+    b.type = "button";
+    b.setAttribute("aria-label", "Blank " + (part + 1));
+    b.addEventListener("click", function () { b.classList.remove("right", "wrong"); setActive(part); });
+    blanks.push(b);
+    pre.appendChild(b);
+  });
+  card.appendChild(pre);
+  card.appendChild(el("p", "hint", "Tap a blank, then tap the word that fits. A word can be used more than once."));
+
+  var bank = el("div", "bank");
+  prog.bank.forEach(function (w) {
+    var c = el("button", "chip", w);
+    c.type = "button";
+    c.addEventListener("click", function () {
+      if (prog.solved) return;
+      var n = prog.active;
+      prog.fills[n] = w;
+      blanks[n].classList.remove("right", "wrong");
+      var next = n;
+      for (var k = 1; k <= blanks.length; k++) {
+        var cand = (n + k) % blanks.length;
+        if (!prog.fills[cand]) { next = cand; break; }
+      }
+      setActive(next);
+    });
+    bank.appendChild(c);
+  });
+  card.appendChild(bank);
+
+  var fb = el("div", "fb");
+  function explain(verdictCls, verdictText) {
+    fb.textContent = "";
+    fb.appendChild(el("div", "verdict " + verdictCls, verdictText));
+    fb.appendChild(el("h3", "", "How this program works"));
+    fb.appendChild(el("p", "", p.idea));
+    var steps = el("div", "steps");
+    p.steps.forEach(function (s) {
+      var d = el("div", "step");
+      d.appendChild(el("pre", "", s[0]));
+      d.appendChild(el("p", "", s[1]));
+      steps.appendChild(d);
+    });
+    fb.appendChild(steps);
+    fb.appendChild(el("h3", "", "Sample run"));
+    var run = "";
+    var shownInput = p.inpShow || (p.inp && p.inp.length ? p.inp.join("\n") : "");
+    if (shownInput) run += "User types:\n" + shownInput + "\n\n";
+    run += "Output:\n" + (p.outShow || p.out);
+    fb.appendChild(el("pre", "", run));
+    if (p.tip) fb.appendChild(el("p", "tip", "Remember: " + p.tip));
+    fb.appendChild(el("p", "hint", "Now close this and write the full program in your notebook from memory."));
+    if (prog.i < PROGS.length - 1) {
+      var nx = el("button", "btn", "Next program");
+      nx.type = "button";
+      nx.addEventListener("click", function () { openProgram(prog.i + 1); window.scrollTo(0, 0); });
+      fb.appendChild(nx);
+    }
+  }
+  function mark() {
+    var bad = 0;
+    blanks.forEach(function (b, n) {
+      b.classList.remove("right", "wrong", "active");
+      if (prog.fills[n] && prog.fills[n] === prog.answers[n]) b.classList.add("right");
+      else { bad++; if (prog.fills[n]) b.classList.add("wrong"); }
+    });
+    return bad;
+  }
+  var row = el("div", "row");
+  var check = el("button", "btn", "Check");
+  check.type = "button";
+  check.addEventListener("click", function () {
+    var bad = mark();
+    if (bad === 0) {
+      prog.solved = true; prog.shown = true;
+      prog.done[prog.i] = 1; saveDone(); hud();
+      nav.children[prog.i].classList.add("done");
+      explain("ok", "Correct! All blanks are right.");
+    } else {
+      fb.textContent = "";
+      fb.appendChild(el("div", "verdict no", bad === 1 ? "1 blank to fix." : bad + " blanks to fix."));
+      fb.appendChild(el("p", "", "Tap a red or empty blank, pick another word, and check again."));
+    }
+  });
+  var show = el("button", "btn ghost", "Show answers and explanation");
+  show.type = "button";
+  show.addEventListener("click", function () {
+    prog.fills = prog.answers.slice();
+    prog.solved = true; prog.shown = true;
+    blanks.forEach(function (b, n) { paint(n); });
+    mark();
+    explain("", "Here are the answers.");
+  });
+  row.appendChild(check);
+  row.appendChild(show);
+  card.appendChild(row);
+  card.appendChild(fb);
+
+  for (var k = 0; k < blanks.length; k++) paint(k);
+  if (prog.shown) { mark(); explain(prog.done[prog.i] ? "ok" : "", prog.done[prog.i] ? "Correct! All blanks are right." : "Here are the answers."); }
+}
 var resetBtn = document.getElementById("resetBtn");
 var resetTimer = null;
 function disarmReset() {
@@ -1101,12 +1557,24 @@ resetBtn.addEventListener("click", function () {
     return;
   }
   disarmReset();
+  if (state.mode === "prog") {
+    prog.done = {}; saveDone();
+    openProgram(0);
+    window.scrollTo(0, 0);
+    return;
+  }
   state.best = 0;
   saveBest(0);
   newGame(allIndices());
 });
 function start(data) {
   state.best = loadBest();
+  prog.done = loadDone();
+  if (data && data.mode === "prog") {
+    state.order = allIndices();
+    startPrograms(Math.min(data.pi || 0, PROGS.length - 1));
+    return;
+  }
   if (data && data.order && data.order.length) {
     state.set = SETS[data.set] ? data.set : 1;
     QS = SETS[state.set];
@@ -1126,7 +1594,7 @@ document.getElementById("notesBtn").addEventListener("click", function () {
 try {
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
     window.claude.hot.snapshot(function () {
-      return { set: state.set, order: state.order, pos: state.pos, score: state.score, streak: state.streak, missed: state.missed };
+      return { mode: state.mode, pi: prog.i, set: state.set, order: state.order, pos: state.pos, score: state.score, streak: state.streak, missed: state.missed };
     });
   }
 } catch (e) {}
